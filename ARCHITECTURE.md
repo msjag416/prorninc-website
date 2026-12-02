@@ -133,3 +133,17 @@ anywhere outside it, or on Escape (script near the top of the page's `<script>`)
   medical writing, AI training, clinical research. Words live in the `words` list in the page script.
   Screen readers get one hidden full sentence instead. "Reduce motion" turns the movement off.
 - The "JAG" logo in the nav now links back to the ProRN Inc. home page.
+
+## Voice and search setup (Dec 2, 2026)
+- **Voice:** all home page text was rewritten in JoAnne's voice (first person, plain words, contractions,
+  no banned AI words, no em dashes). Facts, numbers, dates and source links didn't change. When you add text,
+  keep to her banned-word list. Book, report and law titles (e.g. "A Plan to Protect Ontario") stay as they are.
+- **Headline:** "I Had the Solutions. They Had No Budget to Keep Registered Nurses." (her words; keep as is).
+- **Google basics in the `<head>` of `index.html`:** title (keep it 60 characters or fewer), meta description
+  (140 to 156 characters), canonical, `lang="en-CA"`.
+- **Link preview image:** `og-image.jpg` (1200 x 630) is used by `og:image` and `twitter:image`. If the headline
+  changes, remake it (it was a screenshot of a small HTML card using the site fonts).
+- **Hidden search data** (JSON-LD): WebSite, WebPage (update `dateModified` when the page changes), Organization,
+  Person and FAQPage. Keep FAQ answers matching what the page says.
+- **Sitemap:** change the home page `<lastmod>` in `sitemap.xml` whenever the page changes.
+- `hero.jpg` in the root folder is an AI-made stock image that isn't used anywhere on the home page.
