@@ -65,6 +65,10 @@ The script at the bottom of `index.html` shows the success or error message.
   To add an update: copy one `<li class="t-item">` block, paste it at the top of the list,
   change the date, title, text, and source link, then change the "Last updated" date.
   Only add entries with a real, linked source.
+- **Bill 19 section** (`#bill-19`, added Dec 2, 2026, between the budget section and About): the defeated
+  nurse-to-patient ratio bill, with the ratio table, what ONA says happened at Queen's Park, and the tie to the float pool.
+  Blocks use `.bill-block` (thick top rule, no box). The budget tracker's Nov 26 entry links to it. A matching FAQ
+  question was added to the hidden search data. All facts link to the Legislature's bill and vote pages and to ONA.
 - **Media callout** (`.media-callout` in "Who Is Behind This"): sends journalists to `/media/#contact`.
 
 ## Media page theme (Nov 3, 2026)

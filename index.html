@@ -76,6 +76,7 @@
             { "@type": "Question", "name": "How has the Doug Ford government affected Ontario healthcare?", "acceptedAnswer": { "@type": "Answer", "text": "The Ford Progressive Conservative government's health spending plan projects 1% annual growth in a system where costs structurally grow at 4 to 5%. The FAO projects this creates a $10.7 billion funding shortfall by 2027-28, resulting in the loss of over 7,000 funded nursing positions and 2,400 hospital beds. The government has expanded publicly funded surgeries to private clinics while public hospital operating rooms sit idle for lack of funding. Ontario has the lowest per capita health spending in Canada at $5,268, some 15.2% below other provinces. Finance Minister Peter Bethlenfalvy called current health spending unsustainable." } },
             { "@type": "Question", "name": "What is the state of healthcare in Canada in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Canada faces a projected shortage of over 100,000 nurses by 2030. Nursing job vacancies tripled nationally from 13,178 in 2018 to 41,716 in 2023. For every 100 nurses under 35 who register to practice, 40 do not renew their registration. Spending on for-profit nursing agencies has surged past $1.5 billion a year across Canada, with Ontario hospitals alone paying $725 million in 2022-23. Emergency department closures, hallway medicine, and surgical backlogs are worsening across multiple provinces. Ontario, as Canada's most populous province, has the lowest per capita health spending and the worst nurse-to-population ratio in the country." } },
             { "@type": "Question", "name": "What did the 2026 Ontario budget allocate for nursing and healthcare?", "acceptedAnswer": { "@type": "Answer", "text": "The March 2026 Ontario Budget allocated $1.1 billion over three years for home care expansion, $124.2 million to expand 3,000 nursing education seats, over $500 million for nursing training and clinical placements, and $1.1 billion in additional hospital funding. However, the budget included zero funding for mandatory safe staffing ratios, zero new retention measures for existing nurses, and nearly $1.5 billion in cuts to post-secondary education. ONA noted the budget failed to address working conditions that drive nurses from the profession. The budget funds training pipelines but does not fund the centralized workforce solutions like a Provincial Nursing Float Pool or Virtual Nursing Program that would retain experienced nurses already in the system." } },
+            { "@type": "Question", "name": "Did Ontario pass a nurse-to-patient ratio law in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "No. Bill 19, the Patient-to-Nurse Ratios for Hospitals Act, lost at second reading on November 26, 2026, by a vote of 42 to 70. It would've set legal maximum patient-to-nurse ratios in Ontario hospitals, including 1-to-1 for critical care patients on ventilators and 4-to-1 for inpatient and palliative care." } },
             { "@type": "Question", "name": "How does the 2026 Ontario Budget address the nursing shortage?", "acceptedAnswer": { "@type": "Answer", "text": "The 2026 budget funds 3,000 new nursing seats and allocates $1.1 billion for home care expansion. However, it provides zero funding for mandatory safe staffing ratios or centralized workforce models. ProRN Inc. data shows that without a Provincial Nursing Float Pool, these new funds will continue to be consumed by high-cost private staffing agencies. Ontario hospitals spend about $725 million a year on agency nurses at rates two to three times higher than permanent staff. The budget trains new nurses but does not address the loss of 35 of every 100 new nurses before age 35 or the retention needs of the 68,000 experienced nurses already in the system." } }
           ]
         }
@@ -140,7 +141,7 @@
         body .bg-blue-50, body .bg-green-50, body .bg-amber-50, body .bg-red-50 { background-color: var(--paper); }
         body .bg-blue-100, body .bg-green-100, body .bg-red-100, body .bg-amber-100, body .bg-orange-100, body .bg-purple-100, body .bg-sky-100,
         body .bg-red-500\/20, body .bg-blue-500\/20, body .bg-blue-900\/50, body .bg-green-900\/50 { background-color: transparent; }
-        body .bg-red-800 { background-color: var(--accent); }
+        body .bg-red-800 { --ink: #ffffff; background-color: var(--accent); color: #fff; }
         body .rounded-xl, body .rounded-2xl, body .rounded-lg { border-radius: 6px; }
         /* Single-column articles read as open report pages: a strong top rule, no box */
         body #forecast .space-y-8 > div, body > div > section.bg-white.rounded-xl, body > div > section.bg-slate-100.rounded-xl {
@@ -267,6 +268,13 @@
         .t-title { font-weight: 700; color: var(--ink); font-size: var(--text-body); line-height: 1.4; }
         .t-text { color: var(--ink-2); line-height: 1.65; margin-top: .3rem; }
         .t-src { display: inline-block; margin-top: .4rem; font-size: var(--text-sm); font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Bill 19 section: open report blocks */
+        .bill-block { border-top: 2px solid var(--ink); padding-top: 1.75rem; margin-top: 3rem; }
+        .bill-block h3 { margin-bottom: .75rem; }
+        .bill-block p + p, .bill-block div + p { margin-top: 1rem; }
+        .bill-block th { font-size: var(--text-sm); }
+        .bill-block td { font-size: var(--text-body); }
 
         /* Who is behind this */
         .creds { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
@@ -536,9 +544,17 @@
             <div class="tracker" id="budget-tracker">
                 <div class="tracker-head">
                     <h3>What&rsquo;s Happened Since the Budget</h3>
-                    <span class="tracker-updated">Last updated November 3, 2026</span>
+                    <span class="tracker-updated">Last updated December 2, 2026</span>
                 </div>
                 <ol>
+                    <li class="t-item">
+                        <span class="t-date">Nov 26, 2026</span>
+                        <div>
+                            <p class="t-title">Legislature votes down Bill 19, the nurse-to-patient ratio bill</p>
+                            <p class="t-text">Bill 19 lost at second reading, 42 votes to 70. It would&rsquo;ve set the most patients one nurse can be assigned in every Ontario hospital, starting at one nurse for each ventilated ICU patient. ONA says police removed nurses from Queen&rsquo;s Park during the debate and the vote. <a href="#bill-19" class="underline">Full breakdown below</a>.</p>
+                            <a class="t-src" href="https://www.ola.org/en/legislative-business/votes-search/parliament-44/session-1/bill-19-patient-nurse-ratios-hospitals-act-2026-vote-second-reading" target="_blank" rel="noopener noreferrer">Legislative Assembly of Ontario, Bill 19 vote</a> &middot; <a class="t-src" href="https://ona.org/news/20261126-ford-defeats-safe-staffing/" target="_blank" rel="noopener noreferrer">Ontario Nurses&rsquo; Association</a>
+                        </div>
+                    </li>
                     <li class="t-item">
                         <span class="t-date">Oct 29, 2026</span>
                         <div>
@@ -682,7 +698,7 @@
                             <div class="flex-shrink-0 p-2 bg-red-100 rounded-lg mr-4 mt-0.5"><i data-lucide="shield-off" class="w-5 h-5 text-red-600"></i></div>
                             <div>
                                 <h4 class="font-bold text-slate-900 text-lg mb-2">Zero Funding for Mandatory Safe Staffing Ratios</h4>
-                                <p class="text-slate-600 leading-relaxed">ONA has called for legislated nurse-to-patient ratios for years. The Queensland <em>Lancet</em> study demonstrated that safe staffing ratios save more than double their implementation cost. The 2026 budget did not include any funding or legislation for safe staffing levels in any healthcare sector. ONA President Erin Ariss stated the government must ensure mandatory safe staffing levels instead of funding capital projects and private healthcare expansion.</p>
+                                <p class="text-slate-600 leading-relaxed">ONA has called for legislated nurse-to-patient ratios for years. The Queensland <em>Lancet</em> study demonstrated that safe staffing ratios save more than double their implementation cost. The 2026 budget did not include any funding or legislation for safe staffing levels in any healthcare sector. ONA President Erin Ariss stated the government must ensure mandatory safe staffing levels instead of funding capital projects and private healthcare expansion. On November 26, 2026, the government also voted down <a href="#bill-19" class="underline">Bill 19</a>, the bill that would&rsquo;ve made ratios law.</p>
                             </div>
                         </div>
                     </div>
@@ -732,6 +748,61 @@
             <div class="mt-8 pt-6 border-t border-slate-200">
                 <p class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-2">2026 Budget Sources</p>
                 <p class="text-xs text-slate-500 leading-relaxed">Ontario Budget 2026, <em>A Plan to Protect Ontario</em> (Mar 26, 2026) &bull; Ontario Budget 2026, Chapter 1B: Health Services &bull; ONA, <em>Budget 2026 Response</em> (Mar 26, 2026) &bull; Ontario Chamber of Commerce, <em>2026 Budget Rapid Policy Update</em> (Mar 2026) &bull; CBC News, Ontario Budget Home Care / Long-Term Care analysis (Mar 26, 2026) &bull; CP24 / Global News, Ontario 2026 Budget Highlights (Mar 26, 2026) &bull; Globe and Mail, Six Takeaways from the 2026 Ontario Budget (Mar 2026)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BILL 19: NURSE-TO-PATIENT RATIOS (added Dec 2, 2026) ═══ -->
+    <section id="bill-19" class="py-20 bg-white border-t border-slate-200 section-anchor">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Bill 19 Defeated: Ontario Votes Down Safe Nurse-to-Patient Ratios</h2>
+                <p class="max-w-3xl mx-auto text-lg text-slate-600">The Ontario Legislature voted down Bill 19, the <em>Patient-to-Nurse Ratios for Hospitals Act</em>, on November 26, 2026. The vote was 42 for and 70 against. The bill would&rsquo;ve made it law that no Ontario hospital nurse is assigned more patients than a set limit. Ontario NDP MPPs France G&eacute;linas (Nickel Belt) and Jamie West (Sudbury) sponsored it. The same bill, numbered Bill 192, lost in June 2024 by 39 votes to 68.</p>
+            </div>
+
+            <div class="bill-block">
+                <h3>What Bill 19 Would Have Required in Ontario Hospitals</h3>
+                <p>Bill 19 added a new section 9.1 to Ontario&rsquo;s <em>Health Protection and Promotion Act</em>. The Ministry of Health would&rsquo;ve had to make sure these limits were followed in every hospital in the province.</p>
+                <div class="overflow-x-auto my-6" tabindex="0" role="region" aria-label="Maximum patients per nurse under Bill 19">
+                    <table class="min-w-full text-sm text-left">
+                        <thead>
+                            <tr>
+                                <th class="px-6 py-4 font-bold text-white bg-slate-800">Type of care</th>
+                                <th class="px-6 py-4 font-bold text-white bg-red-800">Most patients per nurse</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="bg-white"><td class="px-6 py-4 text-slate-800">Critical care patients on a ventilator</td><td class="px-6 py-4 text-slate-900 font-bold tabular">1</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-4 text-slate-800">Critical care patients not on a ventilator</td><td class="px-6 py-4 text-slate-900 font-bold tabular">2</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 text-slate-800">Highly dependent patients who need mental health care</td><td class="px-6 py-4 text-slate-900 font-bold tabular">2</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-4 text-slate-800">Specialized care</td><td class="px-6 py-4 text-slate-900 font-bold tabular">3</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 text-slate-800">Inpatient and palliative care</td><td class="px-6 py-4 text-slate-900 font-bold tabular">4</td></tr>
+                            <tr class="bg-slate-50"><td class="px-6 py-4 text-slate-800">Rehabilitative care, except night shifts</td><td class="px-6 py-4 text-slate-900 font-bold tabular">5</td></tr>
+                            <tr class="bg-white"><td class="px-6 py-4 text-slate-800">Rehabilitative care, night shifts</td><td class="px-6 py-4 text-slate-900 font-bold tabular">7</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The bill didn&rsquo;t set the mix of nurse practitioners, registered nurses and registered practical nurses. It left that to regulations the government would write later. The limits would&rsquo;ve come into force 12 months after Royal Assent, giving hospitals a year to hire and schedule for them.</p>
+            </div>
+
+            <div class="bill-block">
+                <h3>What a Patient-to-Nurse Ratio Means at the Bedside</h3>
+                <p>In the ICU, one nurse for one ventilated patient is how the unit is meant to run. A ventilated patient needs suctioning, mouth care, turning every two hours, lines and drips checked, and someone watching the monitor for the whole 12-hour shift. When a sick call leaves the unit short, a nurse ends up with two ventilated patients, and something will be missed. On the wards the numbers are much higher. An <a href="https://ijb.utoronto.ca/news/insights-crushing-workloads-have-made-me-fall-out-of-love-with-nursing/" target="_blank" rel="noopener" class="underline">Investigative Journalism Bureau report</a> found nurses on acute medical units at Niagara Health hospitals sometimes had 10 patients each. Bill 19 would&rsquo;ve capped those units at four. The Queensland study in <em>The Lancet</em>, cited in the forecast above, found legislated ratios saved more than double what they cost.</p>
+            </div>
+
+            <div class="bill-block">
+                <h3>What the Ontario Nurses&rsquo; Association Says Happened at Queen&rsquo;s Park</h3>
+                <p>More than 200 ONA members sat in the public gallery on November 25 to listen to the second reading debate. Afterward they met on the main staircase inside the Legislature for a group photo. According to ONA, a line of police then put the nurses and health-care workers out of the building, and at one point officers kept a nurse away from her child. The next day, as the government voted the bill down, ONA says its members were removed from the public gallery again, and police gave several of them tickets and fines. ONA called it &ldquo;intimidation of nurses and health-care professionals,&rdquo; and tied the vote to its fight against position cuts and the growth of for-profit health care. ONA represents more than 68,000 registered nurses and health-care professionals, as well as 18,000 nursing student affiliates.</p>
+            </div>
+
+            <div class="bill-block">
+                <h3>Why Nurse-to-Patient Ratios Need a Provincial Nursing Float Pool</h3>
+                <p>Ratios only work when there are enough nurses to fill the schedule. Ontario hospitals already pay about $725 million a year to private agencies to cover vacant shifts. A <a href="#pool-implementation" class="underline">Provincial Nursing Float Pool</a> would give hospitals a public supply of nurses to meet ratio limits at staff wages instead of agency rates. The two belong together, and both were left out of the 2026 budget. The question is: how long will Ontario keep losing nurses before it puts a limit on patient loads?</p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-200">
+                <p class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-2">Bill 19 Sources</p>
+                <p class="text-xs text-slate-500 leading-relaxed">Legislative Assembly of Ontario, <a href="https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-19" target="_blank" rel="noopener" class="underline">Bill 19 status and text</a> and <a href="https://www.ola.org/en/legislative-business/votes-search/parliament-44/session-1/bill-19-patient-nurse-ratios-hospitals-act-2026-vote-second-reading" target="_blank" rel="noopener" class="underline">second reading vote</a> (Nov 26, 2026) &bull; Legislative Assembly of Ontario, <a href="https://www.ola.org/en/legislative-business/votes-search/parliament-43/session-1/bill-192-patient-nurse-ratios-hospitals-act-2024-vote-second-reading" target="_blank" rel="noopener" class="underline">Bill 192 second reading vote</a> (Jun 5, 2024) &bull; Ontario Nurses&rsquo; Association, <a href="https://ona.org/news/20261126-ford-defeats-safe-staffing/" target="_blank" rel="noopener" class="underline"><em>Ford Government Votes Down Safe Staffing Legislation, Orders Inappropriate Use of Force to Eject Nurses from Queen&rsquo;s Park</em></a> (Nov 26, 2026) &bull; Investigative Journalism Bureau, University of Toronto &bull; The bill&rsquo;s text gives its short title as the <em>Patient-to-Nurse Ratios for Hospitals Act, 2025</em>. The Legislature&rsquo;s bill page lists it as 2026.</p>
             </div>
         </div>
     </section>
