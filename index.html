@@ -89,284 +89,301 @@
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="assets/css/site.css">
     <script src="assets/js/lucide.min.js"></script>
-    <meta name="theme-color" content="#0a0b0d">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#f7f8fa">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .fade-in-up { animation: fadeInUp 0.8s ease-out; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .section-anchor { scroll-margin-top: 100px; }
-
-        /* ═══ SWASH-STYLE DARK + NEON THEME ═══
-           This layer recolors the existing Tailwind classes, so the page markup stays the same. */
+        /* ═══ POLICY REPORT THEME (Dec 2026) ═══
+           Crisp white page, ink-navy text, one alarm-red accent.
+           This layer recolors the existing Tailwind classes, so most page markup stays the same.
+           Colors and the three body text sizes are set once in :root. */
         :root {
-            --bg: #0a0b0d; --surface: #121417; --surface-2: #1a1d21; --line: #26292e;
-            --ink: #f2f4f1; --ink-2: #d4d8d3; --muted: #a9afa8; --dim: #80867f;
-            --neon: #c8ff2e; --neon-soft: rgba(200,255,46,.12); --neon-line: rgba(200,255,46,.35);
-            --red: #ff6b5e; --red-soft: rgba(255,107,94,.12); --amber: #ffc24a; --amber-soft: rgba(255,194,74,.12);
+            --bg: #f7f8fa; --paper: #ffffff; --line: #d9dee5; --line-2: #c3cad4;
+            --ink: #0e1a2b; --ink-2: #26364b; --muted: #4f5d70;
+            --accent: #d7263d; --accent-dark: #b51d31; --accent-text: #c21f35; --accent-soft: #fbeaec;
+            --text-heading: clamp(2rem, 4.2vw, 3.25rem);
+            --text-body: 1.125rem;
+            --text-sm: 0.9375rem;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
-        html { background: var(--bg); color-scheme: dark; }
-        body.antialiased { background: var(--bg); color: var(--ink-2); }
-        ::selection { background: var(--neon); color: var(--bg); }
-        h1, h2, h3, .font-display { font-family: 'Stack Sans Headline', 'Inter', sans-serif; letter-spacing: -0.025em; }
-        body h2.text-3xl, body h2.text-4xl { font-size: clamp(2.1rem, 5.2vw, 4.25rem); line-height: 1.02; font-weight: 700; }
+        html { background: var(--bg); color-scheme: light; }
+        body { font-family: 'Inter', sans-serif; }
+        body.antialiased { background: var(--bg); color: var(--ink-2); font-size: var(--text-body); }
+        ::selection { background: var(--ink); color: #fff; }
+        .section-anchor { scroll-margin-top: 90px; }
+        h1, h2, h3, h4, .font-display { font-family: 'Stack Sans Headline', 'Inter', sans-serif; letter-spacing: -0.02em; color: var(--ink); }
+        body .tabular, body .m-num, body .t-date, body .text-3xl { font-variant-numeric: tabular-nums; }
+
+        /* Dark ink panels: switch the color variables so everything inside reads light */
+        body .bg-slate-900, body .bg-slate-800, body .bg-blue-900, body footer {
+            --ink: #ffffff; --ink-2: #d6dce5; --muted: #aeb8c6; --line: rgba(255,255,255,.18); --accent-text: #ff9aa5;
+            background-color: #0e1a2b; color: var(--ink-2);
+        }
+
+        /* Three body sizes below the hero: heading, body, small */
+        body h2, body h2.text-2xl, body h2.text-3xl, body h2.text-4xl { font-size: var(--text-heading); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+        body .exec h2 { font-size: var(--text-heading); }
+        body h3, body h4 { font-size: var(--text-body); line-height: 1.35; font-weight: 700; }
+        body .text-3xl, body .text-4xl { font-size: var(--text-heading); line-height: 1.05; letter-spacing: -0.03em; }
+        body .text-base, body .text-lg, body .text-xl, body .text-2xl { font-size: var(--text-body); line-height: 1.65; }
+        body .text-sm, body .text-xs, body .text-\[10px\] { font-size: var(--text-sm); line-height: 1.55; }
+        body p { max-width: 68ch; }
+        body .text-center p, body .text-center > p { margin-left: auto; margin-right: auto; }
+        body .uppercase { text-transform: none; letter-spacing: 0; }
+        body .font-extrabold { font-weight: 700; }
 
         /* Surfaces */
         body .bg-white, body .bg-slate-50 { background-color: var(--bg); }
-        body section .bg-white, body .bg-slate-100 { background-color: var(--surface); }
-        body section section.bg-white, body section .rounded-xl.bg-white, body section .rounded-2xl.bg-white { background-color: var(--surface); }
+        body section .bg-white, body .bg-slate-100 { background-color: var(--paper); }
+        body section section.bg-white, body section .rounded-xl.bg-white, body section .rounded-2xl.bg-white { background-color: var(--paper); }
         body .bg-slate-200 { background-color: var(--line); }
-        body .bg-slate-900 { background-color: var(--bg); }
-        body .bg-slate-800 { background-color: var(--surface); }
-        body .bg-slate-700 { background-color: var(--surface-2); }
-        body nav.bg-white\/95 { background-color: rgba(10,11,13,.82); }
-        body #mobile-menu { background-color: var(--surface); }
-        body .bg-blue-900, body .bg-blue-800 { background-color: #10170a; }
-        body .bg-blue-900 { border: 1px solid var(--neon-line); }
-        body .bg-blue-50, body .bg-green-50, body .bg-blue-100, body .bg-green-100, body .bg-blue-900\/50, body .bg-green-900\/50, body .bg-sky-100 { background-color: var(--neon-soft); }
-        body .bg-red-50, body .bg-red-100, body .bg-red-500\/20 { background-color: var(--red-soft); }
-        body .bg-amber-50, body .bg-amber-100, body .bg-orange-100 { background-color: var(--amber-soft); }
-        body .bg-purple-100 { background-color: rgba(196,165,255,.12); }
-        body .bg-red-800 { background-color: #5a1d18; }
+        body .bg-slate-700, body .bg-blue-800 { background-color: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding-left: 0; padding-right: 0; }
+        body .bg-blue-50, body .bg-green-50, body .bg-amber-50, body .bg-red-50 { background-color: var(--paper); }
+        body .bg-blue-100, body .bg-green-100, body .bg-red-100, body .bg-amber-100, body .bg-orange-100, body .bg-purple-100, body .bg-sky-100,
+        body .bg-red-500\/20, body .bg-blue-500\/20, body .bg-blue-900\/50, body .bg-green-900\/50 { background-color: transparent; }
+        body .bg-red-800 { background-color: var(--accent); }
+        body .rounded-xl, body .rounded-2xl, body .rounded-lg { border-radius: 6px; }
+        /* Single-column articles read as open report pages: a strong top rule, no box */
+        body #forecast .space-y-8 > div, body > div > section.bg-white.rounded-xl, body > div > section.bg-slate-100.rounded-xl {
+            background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1.75rem 0 0;
+        }
+        body > div > section.bg-white.rounded-xl h2 { border-bottom: 0; padding-bottom: 0; }
+        body .bg-blue-50 { background: transparent; }
+        body .bg-blue-50.p-6 { border-left: 3px solid var(--ink); border-radius: 0; padding: 0 0 0 1.5rem; }
+        body .shadow-sm, body .shadow-md, body .shadow-lg, body .shadow-xl,
+        body .hover\:shadow-md:hover, body .hover\:shadow-lg:hover, body .hover\:shadow-xl:hover { box-shadow: none; }
+        /* Plain icons instead of tinted icon tiles */
+        body .p-3:has(> svg.lucide:only-child), body .p-2:has(> svg.lucide:only-child), body .p-3:has(> i:only-child) { padding: 0; margin-top: .15rem; }
+        body .w-14.h-14:has(> svg.lucide), body .w-10.h-10.rounded-full:has(> svg.lucide) { width: auto; height: auto; background: transparent; }
 
-        /* Text */
+        /* Text colors */
         body .text-slate-900, body .text-slate-800 { color: var(--ink); }
         body .text-slate-700, body .text-slate-300, body .text-slate-200 { color: var(--ink-2); }
-        body .text-slate-600 { color: var(--muted); }
-        body .text-slate-500, body .text-slate-400 { color: var(--dim); }
-        body [class^="text-blue-"], body [class*=" text-blue-"], body [class^="text-green-"], body [class*=" text-green-"] { color: var(--neon); }
-        body .text-red-400, body .text-red-500, body .text-red-600, body .text-red-700, body .text-red-800 { color: var(--red); }
-        body .text-amber-600, body .text-amber-700, body .text-orange-600 { color: var(--amber); }
-        body .text-purple-600 { color: #c4a5ff; }
-        body .text-sky-600 { color: #6cd3ff; }
+        body .text-slate-600, body .text-slate-500, body .text-slate-400 { color: var(--muted); }
+        body [class^="text-blue-"], body [class*=" text-blue-"], body [class^="text-green-"], body [class*=" text-green-"],
+        body .text-purple-600, body .text-sky-600, body .text-orange-600, body .text-amber-600, body .text-amber-700 { color: var(--ink); }
+        body .text-red-400, body .text-red-500, body .text-red-600, body .text-red-700, body .text-red-800 { color: var(--accent-text); }
+        body .text-white { color: var(--ink); }
+        body a.underline, body p a.underline { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
-        /* Borders */
-        body .border-slate-100, body .border-slate-200, body .border-slate-300 { border-color: var(--line); }
-        body .border-slate-600, body .border-slate-700, body .border-slate-800 { border-color: #2e3238; }
-        body [class^="border-blue-"], body [class*=" border-blue-"], body [class^="border-green-"], body [class*=" border-green-"] { border-color: var(--neon-line); }
-        body .border-blue-600, body .border-blue-500 { border-color: var(--neon); }
-        body .border-red-100, body .border-red-200 { border-color: rgba(255,107,94,.3); }
-        body .border-amber-100, body .border-amber-300 { border-color: rgba(255,194,74,.35); }
+        /* Borders and rules */
+        body .border-slate-100, body .border-slate-200, body .border-slate-300, body .border-slate-600, body .border-slate-700, body .border-slate-800 { border-color: var(--line); }
+        body [class^="border-blue-"], body [class*=" border-blue-"], body [class^="border-green-"], body [class*=" border-green-"],
+        body .border-amber-100, body .border-amber-300 { border-color: var(--line); }
+        body .border-l-4.border-blue-600, body .border-l-4.border-blue-500 { border-left-color: var(--ink); }
+        body .bg-red-50.border-red-200 { border-color: var(--line); border-left: 3px solid var(--accent); }
+        body .border-red-100, body .border-red-200 { border-color: var(--accent); }
+        body .from-blue-600, body .from-green-600 { background-image: none; background-color: var(--ink); }
+        body .divide-slate-100 > * + *, body .divide-slate-200 > * + * { border-color: var(--line); }
 
-        /* Accent bars and glows */
-        body .from-blue-600, body .from-green-600 { background-image: none; background-color: var(--neon); }
-        body #crisis > .absolute:first-child { background: radial-gradient(60% 70% at 85% 10%, rgba(200,255,46,.16), transparent 60%), radial-gradient(50% 60% at 0% 100%, rgba(200,255,46,.07), transparent 60%), var(--bg); opacity: 1; }
-        body #solutions > .bg-blue-600 { background-color: var(--neon); mix-blend-mode: normal; opacity: .08; }
-
-        /* Buttons: neon fill, dark text */
-        body a.bg-blue-900, body button.bg-blue-900, body #crisis a.bg-white { background-color: var(--neon); color: var(--bg); border-color: transparent; }
-        body a.bg-blue-900:hover, body button.bg-blue-900:hover, body #crisis a.bg-white:hover { background-color: #d9ff6b; box-shadow: 0 0 0 6px rgba(200,255,46,.15); }
-        body .hover\:bg-slate-50:hover, body .hover\:bg-slate-100:hover { background-color: var(--surface-2); }
-        body .hover\:bg-blue-100:hover { background-color: rgba(200,255,46,.2); }
-        body .hover\:bg-red-100:hover { background-color: rgba(255,107,94,.2); }
-        body .hover\:bg-amber-100:hover { background-color: rgba(255,194,74,.2); }
-        body [class*="hover:text-blue-"]:hover, body [class*="hover:text-green-"]:hover { color: #e4ff9a; }
-        body [class*="hover:border-blue-"]:hover, body [class*="hover:border-green-"]:hover { border-color: var(--neon); }
+        /* Buttons: one red primary style */
+        body a.bg-blue-900, body button.bg-blue-900 { background-color: var(--accent); color: #fff; border-color: transparent; }
+        body a.bg-blue-900:hover, body button.bg-blue-900:hover { background-color: var(--accent-dark); }
+        body #about a.bg-white { background-color: #fff; color: #0e1a2b; }
+        body .hover\:bg-slate-50:hover, body .hover\:bg-slate-100:hover { background-color: #eef1f5; }
+        body [class*="hover:text-blue-"]:hover, body [class*="hover:text-green-"]:hover { color: var(--accent-text); }
+        body [class*="hover:border-blue-"]:hover, body [class*="hover:border-green-"]:hover { border-color: var(--accent); }
+        body .transition-all, body .transition, body .transition-colors, body .transition-shadow {
+            transition-property: color, background-color, border-color, transform, opacity;
+            transition-duration: 200ms; transition-timing-function: var(--ease);
+        }
 
         /* Form fields */
-        body input, body select, body textarea { background-color: var(--surface-2); color: var(--ink); }
-        body input::placeholder, body textarea::placeholder { color: var(--dim); }
-        body [class*="focus:ring-blue-"]:focus { --tw-ring-color: var(--neon); border-color: var(--neon); }
+        body input, body select, body textarea { background-color: var(--paper); color: var(--ink); border-color: var(--line-2); font-size: var(--text-body); }
+        body input::placeholder, body textarea::placeholder { color: #6b7686; }
+        body [class*="focus:ring-blue-"]:focus { --tw-ring-color: var(--ink); border-color: var(--ink); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-        /* Scroll progress bar */
-        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--neon); z-index: 60; box-shadow: 0 0 12px var(--neon); }
+        /* Navigation: borderless over the hero, white with a rule once scrolled */
+        .site-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
+        .site-nav.scrolled, .site-nav.menu-open { background: rgba(247,248,250,.96); border-bottom-color: var(--line); backdrop-filter: blur(10px); }
+        .site-nav .brand { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+        .site-nav .nav-link { font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); transition: color 160ms var(--ease); white-space: nowrap; }
+        .site-nav .nav-link:hover { color: var(--accent-text); }
+        .site-nav .nav-cta { display: inline-flex; align-items: center; padding: .6rem 1.25rem; border-radius: 6px; font-size: var(--text-sm); font-weight: 600; color: #fff; background: var(--accent); transition: background-color 160ms var(--ease); }
+        .site-nav .nav-cta:hover { background: var(--accent-dark); }
+        #mobile-menu { background: var(--bg); border-top: 1px solid var(--line); }
+        #mobile-menu a { display: block; padding: .85rem 1rem; font-size: var(--text-body); font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line); }
 
-        /* Kinetic hero line */
-        .kinetic { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-weight: 700; line-height: .9; letter-spacing: -0.045em; color: var(--ink); font-size: clamp(3rem, 16vw, 10.5rem); margin: 0 0 2.5rem; }
-        .kinetic > span { display: block; }
-        .kinetic .k-small { font-size: .42em; letter-spacing: -0.03em; color: var(--muted); font-weight: 500; margin-bottom: .15em; }
-        .kinetic .k-word { color: var(--neon); position: relative; height: .95em; overflow: hidden; }
-        .kinetic .k-word b { display: inline-block; font-weight: 700; transition: transform .55s cubic-bezier(.7,0,.2,1), opacity .55s, filter .55s; }
-        .kinetic .k-word b.out { transform: translateY(-105%) skewY(-6deg); opacity: 0; filter: blur(6px); }
-        .kinetic .k-word b.in { transform: translateY(105%) skewY(6deg); opacity: 0; filter: blur(6px); transition: none; }
-        .kinetic .k-word::after { content: ""; display: inline-block; width: .08em; height: .7em; margin-left: .06em; background: var(--neon); vertical-align: -0.02em; animation: caret 1s steps(1) infinite; }
-        @keyframes caret { 50% { opacity: 0; } }
+        /* Hero: one monumental headline, one line, one button */
+        .hero { position: relative; overflow: hidden; background: var(--bg); padding: clamp(7.5rem, 16vh, 10rem) 0 0; }
+        .hero h1 { margin: 0; color: var(--ink); }
+        .hero .h1-main { display: block; font-size: clamp(3.25rem, 8.6vw, 8.5rem); line-height: .94; letter-spacing: -0.045em; font-weight: 700; max-width: 14ch; }
+        .hero .h1-main .no-budget { display: block; color: var(--accent); }
+        .hero .h1-sub { display: block; margin-top: 1.75rem; font-family: 'Inter', sans-serif; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; letter-spacing: 0; font-weight: 500; color: var(--ink-2); max-width: 44ch; }
+        .hero .hero-cta { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; padding: 1rem 1.75rem; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; font-size: 1.0625rem; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
+        .hero .hero-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .ecg { display: block; width: 100%; height: clamp(90px, 14vw, 170px); margin-top: clamp(2.5rem, 6vh, 4rem); }
+        .ecg path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+        .ecg path.flat { stroke: var(--accent); }
+        .js .ecg { clip-path: inset(0 100% 0 0); animation: ecg-draw 2.6s cubic-bezier(0.45, 0, 0.55, 1) .3s forwards; }
+        @keyframes ecg-draw { to { clip-path: inset(0 0 0 0); } }
+
+        /* Numbers band under the hero */
+        .numbers { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .numbers ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .numbers li { padding: 2.25rem 2rem 2.25rem 0; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+        .numbers li + li { border-left: 1px solid var(--line); padding-left: 2rem; }
+        .numbers .n-num { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-size: var(--text-heading); line-height: 1; font-weight: 700; letter-spacing: -0.035em; color: var(--accent); font-variant-numeric: tabular-nums; }
+        .numbers .n-label { font-size: var(--text-body); font-weight: 600; color: var(--ink); }
+        .numbers .n-src { font-size: var(--text-sm); color: var(--muted); }
 
         /* Scroll reveal (only when JS runs) */
-        .js-reveal .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+        .js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
         .js-reveal .reveal.is-in { opacity: 1; transform: none; }
 
-        /* 3D rotating showcase */
-        .ring-stage { perspective: 1400px; height: 380px; margin: 0 auto 3.5rem; position: relative; touch-action: pan-y; cursor: grab; user-select: none; }
-        .ring-stage.dragging { cursor: grabbing; }
-        .ring3d { --r: 290px; position: absolute; left: 50%; top: 20px; width: 240px; height: 320px; margin-left: -120px; transform-style: preserve-3d; transform: rotateY(var(--rot, 0deg)); }
-        .ring-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; border-radius: 22px; background: linear-gradient(160deg, #1b1f23, #101215); border: 1px solid var(--line); color: var(--ink); transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: border-color .3s, box-shadow .3s; }
-        .ring-card:hover, .ring-card:focus-visible { border-color: var(--neon); box-shadow: 0 0 40px rgba(200,255,46,.18); outline: none; }
-        .ring-card .rc-num { font-family: 'Stack Sans Headline', sans-serif; font-size: 4.5rem; line-height: 1; color: var(--neon); letter-spacing: -0.05em; }
-        .ring-card .rc-title { font-family: 'Stack Sans Headline', sans-serif; font-size: 1.45rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: .5rem 0 .4rem; }
-        .ring-card .rc-text { font-size: .9rem; color: var(--muted); line-height: 1.45; }
-        .ring-card .rc-go { font-size: .8rem; font-weight: 700; color: var(--neon); text-transform: uppercase; letter-spacing: .08em; }
-        .ring-hint { text-align: center; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: -2.5rem; margin-bottom: 3rem; }
-        @media (max-width: 640px) {
-            .ring-stage { height: 330px; }
-            .ring3d { --r: 175px; width: 180px; height: 270px; margin-left: -90px; }
-            .ring-card { padding: 1.2rem; }
-            .ring-card .rc-num { font-size: 3.5rem; }
-            .ring-card .rc-title { font-size: 1.2rem; }
-        }
-        /* Media callout in About */
-        .media-callout { margin-top: 1.5rem; padding: 1.25rem; border-radius: 14px; border: 1px solid var(--neon-line); background: var(--neon-soft); }
-        .media-callout .mc-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); margin-bottom: .4rem; }
-        .media-callout .mc-text { font-size: .95rem; line-height: 1.5; color: var(--ink-2); margin-bottom: .6rem; }
-        .media-callout .mc-link { font-weight: 700; font-size: .9rem; color: var(--neon); text-decoration: underline; text-underline-offset: 3px; }
-        .overflow-x-auto[tabindex]:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; border-radius: 6px; }
-        /* Start-here band: action paths + executive summary */
-        .start-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-        .path { display: flex; flex-direction: column; gap: .4rem; padding: 1.25rem 1.35rem; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); transition: border-color .25s, transform .25s; min-width: 0; }
-        .path:hover, .path:focus-visible { border-color: var(--neon); transform: translateY(-2px); outline: none; }
-        .path .p-who { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-        .path .p-title { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
-        .path .p-go { margin-top: auto; padding-top: .35rem; font-size: .8rem; font-weight: 700; color: var(--neon); }
-        .path.p-media { background: var(--neon); color: var(--bg); border-color: var(--neon); }
-        .path.p-media .p-who, .path.p-media .p-go { color: var(--bg); }
-        .path.p-media:hover, .path.p-media:focus-visible { background: #d9ff6b; }
-        .exec { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 3rem; }
-        .exec h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; color: var(--ink); font-weight: 700; }
-        .exec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
-        .exec li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; font-size: 1.1rem; line-height: 1.55; color: var(--ink-2); }
-        .exec li::before { content: ""; width: 2.25rem; height: 3px; margin-top: .8rem; background: var(--neon); border-radius: 2px; }
+        /* Start-here paths + 10-second version */
+        .start-band { background: var(--bg); }
+        .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+        .path { display: flex; flex-direction: column; gap: .4rem; padding: 1.5rem 1.5rem 1.5rem 0; color: var(--ink); min-width: 0; transition: color 180ms var(--ease); }
+        .path + .path { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+        .path .p-title { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-size: var(--text-body); font-weight: 700; line-height: 1.3; }
+        .path .p-who { font-size: var(--text-sm); color: var(--muted); }
+        .path .p-go { margin-top: auto; padding-top: .5rem; font-size: var(--text-sm); font-weight: 600; color: var(--accent-text); }
+        .path:hover .p-title, .path:focus-visible .p-title { color: var(--accent-text); }
+        .exec { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin-top: 4rem; }
+        .exec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+        .exec li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; font-size: var(--text-body); line-height: 1.6; color: var(--ink-2); }
+        .exec li::before { content: ""; width: 2rem; height: 2px; margin-top: .85rem; background: var(--accent); }
         .exec li strong { color: var(--ink); }
 
         /* Forecast data cards */
-        .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 3rem; }
-        .metric { padding: 1.5rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
-        .metric .m-num { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; color: var(--red); font-variant-numeric: tabular-nums; }
-        .metric.good .m-num { color: var(--neon); }
-        .metric .m-label { font-size: .95rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
-        .metric .m-src { font-size: .72rem; color: var(--dim); margin-top: auto; padding-top: .4rem; }
+        .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: 3.5rem; border-top: 2px solid var(--ink); }
+        .metric { padding: 1.75rem 1.5rem 1.75rem 0; display: flex; flex-direction: column; gap: .4rem; min-width: 0; border-bottom: 1px solid var(--line); }
+        .metric:not(:nth-child(3n+1)) { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+        .metric .m-num { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-weight: 700; font-size: var(--text-heading); line-height: 1; letter-spacing: -0.035em; color: var(--accent); }
+        .metric.good .m-num { color: var(--ink); }
+        .metric .m-label { font-size: var(--text-body); font-weight: 600; color: var(--ink); line-height: 1.4; }
+        .metric .m-src { font-size: var(--text-sm); color: var(--muted); margin-top: auto; padding-top: .4rem; }
         .metric .m-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-        .metric .m-src a:hover { color: var(--neon); }
+        .metric .m-src a:hover { color: var(--accent-text); }
 
         /* Budget tracker timeline */
-        .tracker { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 2rem; margin-bottom: 3rem; }
-        .tracker-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1.75rem; }
-        .tracker-head h3 { font-size: 1.6rem; font-weight: 700; color: var(--ink); }
-        .tracker-updated { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--neon); display: inline-flex; align-items: center; gap: .5rem; }
-        .tracker-updated::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+        .tracker { border-top: 2px solid var(--ink); background: transparent; padding: 1.5rem 0 0; margin-bottom: 3.5rem; }
+        .tracker-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+        .tracker-updated { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
         .tracker ol { list-style: none; margin: 0; padding: 0; }
-        .t-item { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
-        .t-date { font-size: .82rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .15rem; }
-        .t-title { font-weight: 700; color: var(--ink); font-size: 1.05rem; line-height: 1.35; }
-        .t-text { color: var(--muted); line-height: 1.6; margin-top: .3rem; }
-        .t-src { display: inline-block; margin-top: .4rem; font-size: .8rem; font-weight: 600; color: var(--neon); text-decoration: underline; text-underline-offset: 3px; }
+        .t-item { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+        .t-date { font-size: var(--text-sm); font-weight: 600; color: var(--muted); padding-top: .2rem; }
+        .t-title { font-weight: 700; color: var(--ink); font-size: var(--text-body); line-height: 1.4; }
+        .t-text { color: var(--ink-2); line-height: 1.65; margin-top: .3rem; }
+        .t-src { display: inline-block; margin-top: .4rem; font-size: var(--text-sm); font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Who is behind this */
+        .creds { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+        .media-callout { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+        .media-callout .mc-label { font-size: var(--text-body); font-weight: 700; color: var(--ink); margin-bottom: .35rem; }
+        .media-callout .mc-text { font-size: var(--text-sm); line-height: 1.55; color: var(--ink-2); margin-bottom: .6rem; }
+        .media-callout .mc-link { font-weight: 600; font-size: var(--text-sm); color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Solutions: two proposals side by side */
+        .solutions-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+        .solutions-split > a { display: block; padding: 2.25rem 2.5rem 2.25rem 0; color: var(--ink-2); }
+        .solutions-split > a + a { padding-left: 2.5rem; padding-right: 0; border-left: 1px solid var(--line); }
+        .solutions-split h3 { font-size: var(--text-heading); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1rem; color: var(--ink); }
+        .solutions-split .go { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.25rem; font-weight: 600; font-size: var(--text-body); color: var(--accent-text); }
+        .solutions-split > a:hover h3 { text-decoration: underline; text-decoration-color: var(--accent-text); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+        .overflow-x-auto[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
         @media (max-width: 767px) {
-            .paths { grid-template-columns: minmax(0, 1fr); }
-            .exec { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+            .numbers ul, .paths, .solutions-split { grid-template-columns: minmax(0, 1fr); }
+            .numbers li, .numbers li + li { padding: 1.5rem 0; border-left: 0; }
+            .numbers li + li { border-top: 1px solid var(--line); }
+            .path, .path + .path { padding: 1.25rem 0; border-left: 0; }
+            .path + .path { border-top: 1px solid var(--line); }
+            .solutions-split > a, .solutions-split > a + a { padding: 1.75rem 0; border-left: 0; }
+            .solutions-split > a + a { border-top: 1px solid var(--line); }
+            .exec { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 3rem; }
             .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .metric { padding: 1.1rem; }
-            .tracker { padding: 1.35rem; }
+            .metric, .metric:not(:nth-child(3n+1)) { padding: 1.25rem 1rem 1.25rem 0; border-left: 0; }
+            .metric:nth-child(2n) { padding-left: 1rem; border-left: 1px solid var(--line); }
             .t-item { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+            body .p-8, body .p-10 { padding: 1.5rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
-            .kinetic .k-word::after { animation: none; }
+            .js .ecg { animation: none; clip-path: none; }
+            html { scroll-behavior: auto; }
         }
     </style>
 </head>
 <body class="text-slate-800 bg-white antialiased">
-    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- ═══ NAVIGATION ═══ -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+    <nav class="site-nav" id="site-nav" aria-label="Main">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center">
-                    <a href="#" class="flex items-center group">
-                        <span class="text-2xl font-extrabold text-slate-900 tracking-tight group-hover:text-blue-700 transition-colors">ProRN Inc.</span>
-                    </a>
-                </div>
-                <div class="hidden md:flex space-x-6 items-center">
-                    <a href="#crisis" class="text-sm font-semibold text-red-700 bg-red-50 px-3 py-1.5 rounded-full hover:bg-red-100 transition-colors border border-red-100">The Crisis</a>
-                    <a href="#meetings" class="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">Gov&rsquo;t Meetings</a>
-                    <a href="#forecast" class="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">Forecast</a>
-                    <a href="#budget-2026" class="text-sm font-semibold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-full hover:bg-amber-100 transition-colors border border-amber-100">2026 Budget</a>
-                    <a href="#solutions" class="text-sm font-semibold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full hover:bg-blue-100 transition-colors border border-blue-100">The Solutions</a>
-                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">About</a>
+            <div class="flex justify-between items-center h-20 gap-6">
+                <a href="#" class="brand">ProRN Inc.</a>
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="#crisis" class="nav-link">The crisis</a>
+                    <a href="#meetings" class="nav-link">Gov&rsquo;t meetings</a>
+                    <a href="#forecast" class="nav-link">Forecast</a>
+                    <a href="#budget-2026" class="nav-link">2026 budget</a>
+                    <a href="#solutions" class="nav-link">The solutions</a>
+                    <a href="#about" class="nav-link">About</a>
                 </div>
                 <div class="flex items-center gap-4">
-                    <a href="#contact" class="inline-flex items-center px-4 py-2 sm:px-6 sm:py-2.5 border border-transparent text-sm font-semibold rounded-lg text-white bg-blue-900 hover:bg-blue-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-900 transition-all duration-200">Contact</a>
-                    <button id="mobile-menu-btn" class="md:hidden text-slate-600 hover:text-blue-700 focus:outline-none"><i data-lucide="menu" class="w-7 h-7"></i></button>
+                    <a href="#contact" class="nav-cta">Contact</a>
+                    <button id="mobile-menu-btn" class="lg:hidden text-slate-900" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="w-7 h-7"></i></button>
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-xl absolute w-full left-0">
-            <div class="px-4 py-4 space-y-2">
-                <a href="#crisis" class="block px-4 py-3 rounded-lg text-base font-semibold text-red-700 bg-red-50 hover:bg-red-100 transition-colors">The Crisis</a>
-                <a href="#meetings" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-700 hover:bg-slate-50 transition-colors">Gov&rsquo;t Meetings</a>
-                <a href="#forecast" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-700 hover:bg-slate-50 transition-colors">Forecast</a>
-                <a href="#budget-2026" class="block px-4 py-3 rounded-lg text-base font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 transition-colors">2026 Budget</a>
-                <a href="#solutions" class="block px-4 py-3 rounded-lg text-base font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors">The Solutions</a>
-                <a href="#about" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-600 hover:text-blue-700 hover:bg-slate-50 transition-colors">About</a>
+        <div id="mobile-menu" class="hidden lg:hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+                <a href="#crisis">The crisis</a>
+                <a href="#meetings">Gov&rsquo;t meetings</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#budget-2026">2026 budget</a>
+                <a href="#solutions">The solutions</a>
+                <a href="#about">About</a>
             </div>
         </div>
     </nav>
 
     <!-- ═══ HERO ═══ -->
-    <header id="crisis" class="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28 overflow-hidden bg-slate-900 text-white section-anchor">
-        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 opacity-95"></div>
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-red-900/10 to-transparent"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <p class="kinetic fade-in-up">
-                <span class="sr-only">We have the staffing, funding, and nursing ideas.</span>
-                <span class="k-small" aria-hidden="true">We have the</span>
-                <span class="k-word" aria-hidden="true"><b id="k-word">staffing</b></span>
-                <span aria-hidden="true">ideas.</span>
-            </p>
-            <div class="max-w-4xl fade-in-up">
-                <p class="text-red-400 font-bold tracking-wider uppercase text-sm mb-6">Ontario Healthcare Funding Crisis &mdash; March 2026</p>
-                <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] mb-8 tracking-tight">
-                    I Sat Down With Ontario&rsquo;s Chief Nursing Executive and the Ministry of Health.<br>
-                    <span class="text-blue-400">I Had the Solutions.</span><br>
-                    <span class="text-red-400">They Had No Budget.</span>
-                </h1>
-                <p class="text-xl text-slate-300 mb-10 max-w-3xl leading-relaxed">
-                    27 years in Ontario&rsquo;s ICUs. Two evidence-based proposals: a Provincial Nursing Float Pool and a Virtual Nursing Program. Two meetings with the highest-level decision-makers. The answer was the same both times: <strong class="text-white">no money.</strong> Here&rsquo;s what that decision is going to cost us.
-                </p>
-
-                <!-- Stats bar -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-5 text-center">
-                        <p class="text-3xl sm:text-4xl font-extrabold text-red-400 mb-1">$10.7B</p>
-                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wide">Funding shortfall by 2027-28</p>
-                        <p class="text-[10px] text-slate-500 mt-1">FAO Winter 2026 Outlook</p>
-                    </div>
-                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-5 text-center">
-                        <p class="text-3xl sm:text-4xl font-extrabold text-red-400 mb-1">7,263</p>
-                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wide">Nursing positions to be cut</p>
-                        <p class="text-[10px] text-slate-500 mt-1">FAO 2025 Health Sector Review</p>
-                    </div>
-                    <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-5 text-center">
-                        <p class="text-3xl sm:text-4xl font-extrabold text-red-400 mb-1">700+</p>
-                        <p class="text-xs text-slate-400 font-medium uppercase tracking-wide">Already cut since Jan 2025</p>
-                        <p class="text-[10px] text-slate-500 mt-1">ONA, March 2026</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#meetings" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-slate-900 bg-white hover:bg-slate-100 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">Read What Happened <i data-lucide="arrow-down" class="w-5 h-5 ml-2"></i></a>
-                    <a href="#solutions" class="inline-flex items-center justify-center px-8 py-4 border border-white/30 text-base font-semibold rounded-lg text-white hover:bg-white/10 transition-all duration-200">See the Solutions <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i></a>
-                </div>
-            </div>
+    <header id="crisis" class="hero section-anchor">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1>
+                <span class="h1-main">I Had the Solutions. <span class="no-budget">They Had No Budget.</span></span>
+                <span class="h1-sub">27 years in Ontario&rsquo;s ICUs. I sat down with Ontario&rsquo;s Chief Nursing Executive and the Ministry of Health.</span>
+            </h1>
+            <a href="#meetings" class="hero-cta">Read what happened <i data-lucide="arrow-down" class="w-5 h-5"></i></a>
         </div>
+        <!-- ICU monitor trace that runs, then goes flat (decorative) -->
+        <svg class="ecg" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 100 H120 L135 92 L150 100 H185 L200 40 L215 140 L230 100 H275 L300 84 L325 100 H420 L435 92 L450 100 H485 L500 30 L515 145 L530 100 H575 L600 84 L625 100 H700 L712 94 L724 100 H752 L764 70 L776 118 L788 100 H812 L826 92 L840 100 H880"/>
+            <path class="flat" d="M880 100 H1200"/>
+        </svg>
     </header>
+
+    <!-- ═══ KEY NUMBERS ═══ -->
+    <section class="numbers" aria-label="Key numbers">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ul>
+                <li><span class="n-num">$10.7B</span><span class="n-label">Funding shortfall by 2027-28</span><span class="n-src">FAO Winter 2026 Outlook</span></li>
+                <li><span class="n-num">7,263</span><span class="n-label">Nursing positions to be cut</span><span class="n-src">FAO 2025 Health Sector Review</span></li>
+                <li><span class="n-num">700+</span><span class="n-label">Already cut since Jan 2025</span><span class="n-src">ONA, March 2026</span></li>
+            </ul>
+        </div>
+    </section>
 
     <!-- ═══ START HERE: ACTION PATHS + EXECUTIVE SUMMARY ═══ -->
     <section id="start-here" class="start-band py-14 section-anchor" aria-labelledby="exec-title">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="paths">
                 <a class="path" href="#pool-implementation">
-                    <span class="p-who">Policy makers &amp; health executives</span>
                     <span class="p-title">Read the Provincial Nursing Float Pool Proposal</span>
+                    <span class="p-who">For policy makers &amp; health executives</span>
                     <span class="p-go">Go to the full proposal &rarr;</span>
                 </a>
                 <a class="path" href="#proposal-start">
-                    <span class="p-who">Policy makers &amp; health executives</span>
                     <span class="p-title">Read the Virtual Nursing Program Proposal</span>
+                    <span class="p-who">For policy makers &amp; health executives</span>
                     <span class="p-go">Go to the full proposal &rarr;</span>
                 </a>
                 <a class="path p-media" href="/media/#contact">
-                    <span class="p-who">Journalists, producers &amp; event planners</span>
                     <span class="p-title">Media Inquiries &amp; Speaking</span>
+                    <span class="p-who">For journalists, producers &amp; event planners</span>
                     <span class="p-go">Request an interview or speaker &rarr;</span>
                 </a>
             </div>
@@ -386,8 +403,7 @@
     <section id="meetings" class="py-20 bg-white section-anchor">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14">
-                <span class="text-slate-400 font-bold tracking-wider uppercase text-sm">Late 2024</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Two Proposals Delivered to Provincial Leadership</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Two Proposals Delivered to Provincial Leadership</h2>
                 <p class="max-w-3xl mx-auto text-lg text-slate-600">With 27 years of critical care experience in Ontario&rsquo;s Trauma-Neuro ICUs, JoAnne Andrea Gomez, RN, developed two workforce proposals and brought them directly to the people with the authority to act.</p>
             </div>
 
@@ -398,7 +414,7 @@
                         <div class="p-3 bg-blue-100 rounded-lg text-blue-600 mr-4 flex-shrink-0"><i data-lucide="users" class="w-6 h-6"></i></div>
                         <div>
                             <h3 class="text-xl font-bold text-slate-900">Provincial Nursing Float Pool</h3>
-                            <p class="text-sm font-bold text-blue-600 mt-1">Chief Nursing Executive &mdash; Ontario Health</p>
+                            <p class="text-sm font-bold text-blue-600 mt-1">Chief Nursing Executive, Ontario Health</p>
                         </div>
                     </div>
                     <p class="text-slate-600 leading-relaxed">A complete financial model and operational framework for a publicly managed provincial float pool. The proposal projected significant savings over current agency spending while improving staffing stability across hospitals, long-term care, and community care. Ms. Linton redirected focus toward long-term care, rural and remote hospitals, and home care as priority sectors for implementation.</p>
@@ -409,7 +425,7 @@
                         <div class="p-3 bg-green-100 rounded-lg text-green-600 mr-4 flex-shrink-0"><i data-lucide="monitor" class="w-6 h-6"></i></div>
                         <div>
                             <h3 class="text-xl font-bold text-slate-900">Virtual Nursing Program</h3>
-                            <p class="text-sm font-bold text-green-600 mt-1">Personnel &mdash; Ontario Ministry of Health</p>
+                            <p class="text-sm font-bold text-green-600 mt-1">Personnel, Ontario Ministry of Health</p>
                         </div>
                     </div>
                     <p class="text-slate-600 leading-relaxed">A proposal to deploy experienced nurses in virtual oversight and consultation roles, supporting bedside staff in underserved and understaffed facilities. The model leveraged existing provincial telehealth investment to extend clinical expertise to rural, remote, and high-need settings without requiring the physical relocation of scarce nursing resources.</p>
@@ -435,8 +451,7 @@
     <section id="forecast" class="py-20 bg-slate-50 border-t border-slate-200 section-anchor">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14">
-                <span class="text-red-600 font-bold tracking-wider uppercase text-sm">Ontario Healthcare Forecast &mdash; 2026 to 2027</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Ontario Healthcare Funding Shortfall 2026: What Happens If Nothing Changes</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Ontario Healthcare Funding Shortfall 2026: What Happens If Nothing Changes</h2>
                 <p class="max-w-3xl mx-auto text-lg text-slate-600">The FAO projects a $10.7 billion health sector funding shortfall by 2027-28. The province budgets for 1% annual health spending growth in a system where costs grow at 4 to 5%. Every data point below comes from independent public sources. None of it is speculation.</p>
             </div>
 
@@ -513,8 +528,7 @@
     <section id="budget-2026" class="py-20 bg-white border-t border-slate-200 section-anchor">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-14">
-                <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">2026 Budget Tracker &mdash; Budget Released March 26, 2026</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">2026 Ontario Budget and Nursing: The Funding Arrived. The Problems Remain.</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">2026 Ontario Budget and Nursing: The Funding Arrived. The Problems Remain.</h2>
                 <p class="max-w-3xl mx-auto text-lg text-slate-600">On March 26, 2026, Finance Minister Peter Bethlenfalvy released the provincial budget. It included new money for home care, nursing education, and hospital operations. It did not include funding for safe staffing ratios, nurse retention measures, or any centralized workforce model.</p>
             </div>
 
@@ -732,12 +746,7 @@
                         <h3 class="text-2xl text-blue-700 font-bold mb-6">JoAnne Andrea Gomez, RN</h3>
                         <p class="text-slate-600 mb-5 leading-relaxed text-lg">27+ years of high-acuity experience in ICU and Recovery at two downtown Toronto teaching hospitals. Specializes in turning high-level healthcare policy into workable bedside reality. The person who designed these proposals has intubated patients, run codes, and worked short-staffed shifts in the same hospitals now cutting positions.</p>
                         <p class="text-slate-600 mb-5 leading-relaxed text-lg">Author of <em>Burnout to Balance</em> and <em>Stronger Than You Think</em>. ICH GCP E6(R3) certified. Trained in HIPAA, PHIPA, and GDPR. Also pursues medical writing, clinical research documentation, and healthcare AI training through ProRN Inc.</p>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 font-medium text-sm"><i data-lucide="map-pin" class="w-4 h-4 mr-1.5 text-blue-600"></i> Toronto, ON</span>
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 font-medium text-sm"><i data-lucide="check-circle" class="w-4 h-4 mr-1.5 text-blue-600"></i> RN &mdash; CNO Licensed</span>
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 font-medium text-sm border border-blue-100"><i data-lucide="shield-check" class="w-4 h-4 mr-1.5"></i> ICH GCP E6(R3)</span>
-                            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 font-medium text-sm border border-blue-100"><i data-lucide="lock" class="w-4 h-4 mr-1.5"></i> HIPAA | PHIPA | GDPR</span>
-                        </div>
+                        <p class="creds"><span>Toronto, ON</span><span>RN, CNO licensed</span><span>ICH GCP E6(R3)</span><span>HIPAA, PHIPA, GDPR</span></p>
                     </div>
                     <div class="md:col-span-4 bg-slate-900 text-white p-10 flex flex-col justify-center">
                         <blockquote class="text-xl font-medium italic mb-8 text-slate-200">&ldquo;The proposals are ready. The financial models are built. The evidence is published. The only thing missing is a government willing to fund the solutions that would save them billions.&rdquo;</blockquote>
@@ -755,36 +764,21 @@
 
     <!-- ═══ SOLUTIONS GATEWAY ═══ -->
     <section id="solutions" class="py-20 bg-slate-900 text-white relative overflow-hidden section-anchor">
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-14">
-                <span class="text-blue-400 font-bold tracking-wider uppercase text-sm">Ready for Provincial Adoption</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4">Provincial Nursing Workforce Frameworks Ready for Adoption</h2>
-                <p class="text-slate-300 mt-4 max-w-3xl mx-auto text-lg">ProRN Inc. provides the intellectual property, strategic roadmap, and operational design. Funding and implementation decisions rest with the Province or Hospital Corporation. Both proposals below include full financial models, union compliance strategies, and phased rollout plans.</p>
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Provincial Nursing Workforce Frameworks Ready for Adoption</h2>
+                <p class="text-slate-300 mt-4 text-lg">ProRN Inc. provides the intellectual property, strategic roadmap, and operational design. Funding and implementation decisions rest with the Province or Hospital Corporation. Both proposals below include full financial models, union compliance strategies, and phased rollout plans.</p>
             </div>
-            <div class="ring-stage" id="ring-stage" aria-label="Explore the proposals and evidence">
-                <div class="ring3d" id="ring">
-                    <a class="ring-card" style="--i:0" href="#proposal-start"><span class="rc-num">01</span><span><span class="rc-title block">Virtual Nursing Program</span><span class="rc-text block">Experienced RNs caring for patients remotely, from admission to discharge.</span></span><span class="rc-go">Read proposal &rarr;</span></a>
-                    <a class="ring-card" style="--i:1" href="#pool-implementation"><span class="rc-num">02</span><span><span class="rc-title block">Provincial Nursing Float Pool</span><span class="rc-text block">A public alternative to $725M a year in private agency spending.</span></span><span class="rc-go">Read proposal &rarr;</span></a>
-                    <a class="ring-card" style="--i:2" href="#forecast"><span class="rc-num">$10.7B</span><span><span class="rc-title block">The Forecast</span><span class="rc-text block">What happens to Ontario care if nothing changes by 2027-28.</span></span><span class="rc-go">See forecast &rarr;</span></a>
-                    <a class="ring-card" style="--i:3" href="#budget-2026"><span class="rc-num">2026</span><span><span class="rc-title block">The Budget</span><span class="rc-text block">What the March 2026 budget funds, and what it leaves out.</span></span><span class="rc-go">See budget &rarr;</span></a>
-                    <a class="ring-card" style="--i:4" href="#meetings"><span class="rc-num">2&times;</span><span><span class="rc-title block">Government Meetings</span><span class="rc-text block">Two proposals taken to provincial leadership in 2024.</span></span><span class="rc-go">Read story &rarr;</span></a>
-                    <a class="ring-card" style="--i:5" href="#use-cases"><span class="rc-num">RN</span><span><span class="rc-title block">Use Cases</span><span class="rc-text block">Where virtual RNs help bedside teams first.</span></span><span class="rc-go">See use cases &rarr;</span></a>
-                </div>
-            </div>
-            <p class="ring-hint">Drag to spin &middot; Tap a card to jump</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <a href="#proposal-start" class="block group bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-blue-400 hover:bg-slate-800/80 transition-all duration-300">
-                    <div class="w-14 h-14 bg-blue-900/50 rounded-xl flex items-center justify-center mb-6 text-blue-400 group-hover:text-blue-300 group-hover:scale-110 transition-all"><i data-lucide="monitor" class="w-7 h-7"></i></div>
-                    <h3 class="text-2xl font-bold mb-3">Virtual Nursing Program</h3>
-                    <p class="text-slate-300 leading-relaxed mb-4">A provincial, government-funded program enabling experienced RNs to provide patient care remotely. Covers admissions, discharges, patient education, and safety monitoring. Includes the Dyad Model workflow, union compliance framework, and 12-month pilot design for 3 to 5 hospitals.</p>
-                    <div class="mt-2 text-blue-400 text-sm font-bold flex items-center">Read the Full Proposal <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+            <div class="solutions-split">
+                <a href="#proposal-start">
+                    <h3>Virtual Nursing Program</h3>
+                    <p>A provincial, government-funded program enabling experienced RNs to provide patient care remotely. Covers admissions, discharges, patient education, and safety monitoring. Includes the Dyad Model workflow, union compliance framework, and 12-month pilot design for 3 to 5 hospitals.</p>
+                    <span class="go">Read the full proposal <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
                 </a>
-                <a href="#pool-implementation" class="block group bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-green-400 hover:bg-slate-800/80 transition-all duration-300">
-                    <div class="w-14 h-14 bg-green-900/50 rounded-xl flex items-center justify-center mb-6 text-green-400 group-hover:text-green-300 group-hover:scale-110 transition-all"><i data-lucide="users" class="w-7 h-7"></i></div>
-                    <h3 class="text-2xl font-bold mb-3">Provincial Nursing Float Pool</h3>
-                    <p class="text-slate-300 leading-relaxed mb-4">A centralized, publicly operated alternative to the $725 million per year private agency model. Includes a 24-month implementation roadmap, union collective agreement navigation, centralized scheduling technology, and a financial model projecting up to 40% reduction in agency spend.</p>
-                    <div class="mt-2 text-green-400 text-sm font-bold flex items-center">Read the Full Proposal <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                <a href="#pool-implementation">
+                    <h3>Provincial Nursing Float Pool</h3>
+                    <p>A centralized, publicly operated alternative to the $725 million per year private agency model. Includes a 24-month implementation roadmap, union collective agreement navigation, centralized scheduling technology, and a financial model projecting up to 40% reduction in agency spend.</p>
+                    <span class="go">Read the full proposal <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
                 </a>
             </div>
         </div>
@@ -794,7 +788,6 @@
     <section id="proposal-start" class="relative bg-white pt-32 pb-20 border-t border-slate-200 section-anchor">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <span class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide uppercase mb-4">Conceptual Framework</span>
                 <h2 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl mb-6"><span class="block">Virtual Nursing Pilot Program Design</span><span class="block text-blue-700">for Ontario</span></h2>
                 <p class="mt-3 max-w-md mx-auto text-base text-slate-600 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">A research-backed conceptual framework for enhancing patient care and nursing workforce sustainability through a government-funded virtual nursing model. These programs don&rsquo;t exist yet in Ontario, but the evidence says they should.</p>
                 <div class="mt-6 inline-block bg-slate-100 border border-slate-200 px-4 py-2 rounded-md">
@@ -907,7 +900,7 @@
         <section class="bg-slate-100 rounded-xl p-8 border border-slate-200">
             <h3 class="text-lg font-bold text-slate-800 mb-4">VN Proposal Sources Cited</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
-                <p>Baptist Memorial Health Care &ndash; virtual nursing program overview.</p><p>Henry Ford Health &ndash; press release on virtual nursing launch.</p><p>Becker&rsquo;s Hospital Review &ndash; report on Henry Ford&rsquo;s pilot results.</p><p>Online Journal of Issues in Nursing &ndash; case study on community hospital programs.</p><p>Canadian Healthcare Technology &ndash; article on Health811 expansion.</p><p>Critical Care Services Ontario &ndash; description of Virtual Critical Care.</p><p>Ottawa Heart Institute &ndash; Telehome Monitoring program results.</p><p>American Hospital Association &ndash; notes on ambient AI documentation.</p><p>Chief Healthcare Executive &ndash; report on Nuance DAX AI tools.</p><p>Hospital News (Ontario) &ndash; nursing shortage projections.</p>
+                <p>Baptist Memorial Health Care: virtual nursing program overview.</p><p>Henry Ford Health: press release on virtual nursing launch.</p><p>Becker&rsquo;s Hospital Review: report on Henry Ford&rsquo;s pilot results.</p><p>Online Journal of Issues in Nursing: case study on community hospital programs.</p><p>Canadian Healthcare Technology: article on Health811 expansion.</p><p>Critical Care Services Ontario: description of Virtual Critical Care.</p><p>Ottawa Heart Institute: Telehome Monitoring program results.</p><p>American Hospital Association: notes on ambient AI documentation.</p><p>Chief Healthcare Executive: report on Nuance DAX AI tools.</p><p>Hospital News (Ontario): nursing shortage projections.</p>
             </div>
         </section>
     </div>
@@ -915,7 +908,6 @@
     <section id="pool-implementation" class="relative bg-slate-50 pt-24 pb-16 border-t border-slate-200 section-anchor">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <span class="inline-block py-1 px-3 rounded-full bg-green-50 text-green-700 text-xs font-semibold tracking-wide uppercase mb-4">Workforce Strategy</span>
                 <h2 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-5xl mb-6">Provincial Nursing Workforce Framework: Float Pool and Scheduling Implementation</h2>
                 <p class="mt-3 max-w-md mx-auto text-base text-slate-600 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">A conceptual framework for addressing staffing shortages through centralized, publicly operated solutions. The longer provinces wait, the more they spend on agency premiums.</p>
             </div>
@@ -1003,7 +995,7 @@
         <section class="bg-slate-100 rounded-xl p-8 border border-slate-200">
             <h3 class="text-lg font-bold text-slate-800 mb-4">Sources Cited</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
-                <p>Canadian Health Coalition &ndash; &ldquo;The use of agency nursing is exploding&rdquo; (Aug 2023).</p><p>Global News / Canadian Press &ndash; &ldquo;Ontario hospitals spent over $9B on agency staff over 10 years&rdquo; (May 2025).</p><p>Policy Alternatives (CCPA) &ndash; &ldquo;Hollowed Out: Ontario public hospitals and the rise of private staffing agencies&rdquo; (Nov 2023).</p><p>BC Nurses&rsquo; Union &ndash; &ldquo;For Patients, Not Profit&rdquo; Update Magazine Spring 2025 (Mar 2025).</p><p>NHS England &ndash; &ldquo;Guidance for developing a healthy nursing staff bank&rdquo; (Apr 2025).</p><p>ONA Central Collective Agreement &ndash; Hospital Provincial Agreement (2018-2027).</p><p>ShiftMed Workforce Blog &ndash; &ldquo;Streamline Nurse Onboarding: Centralized Credential Verification&rdquo; (2025).</p><p>Healthcare Excellence Canada &ndash; &ldquo;Optimizing the Use of Staffing Agencies&rdquo; (Mar 2025).</p>
+                <p>Canadian Health Coalition: &ldquo;The use of agency nursing is exploding&rdquo; (Aug 2023).</p><p>Global News / Canadian Press: &ldquo;Ontario hospitals spent over $9B on agency staff over 10 years&rdquo; (May 2025).</p><p>Policy Alternatives (CCPA): &ldquo;Hollowed Out: Ontario public hospitals and the rise of private staffing agencies&rdquo; (Nov 2023).</p><p>BC Nurses&rsquo; Union: &ldquo;For Patients, Not Profit&rdquo; Update Magazine Spring 2025 (Mar 2025).</p><p>NHS England: &ldquo;Guidance for developing a healthy nursing staff bank&rdquo; (Apr 2025).</p><p>ONA Central Collective Agreement: Hospital Provincial Agreement (2018-2027).</p><p>ShiftMed Workforce Blog: &ldquo;Streamline Nurse Onboarding: Centralized Credential Verification&rdquo; (2025).</p><p>Healthcare Excellence Canada: &ldquo;Optimizing the Use of Staffing Agencies&rdquo; (Mar 2025).</p>
             </div>
         </section>
     </div>
@@ -1012,8 +1004,7 @@
     <section id="contact" class="py-20 bg-white border-t border-slate-200 section-anchor">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Get In Touch</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Contact ProRN Inc.</h2>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Contact ProRN Inc.</h2>
                 <p class="text-lg text-slate-600">Have questions about the proposals, the data, or how these frameworks could work for your organization? Reach out directly.</p>
             </div>
 
@@ -1067,7 +1058,7 @@
 
     <footer class="bg-slate-900 border-t border-slate-800">
         <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-center md:text-left"><span class="text-xl font-extrabold text-white">ProRN Inc.</span><p class="text-sm text-slate-300 mt-1">Clinical Workforce Solutions &mdash; Toronto, Ontario</p></div>
+            <div class="text-center md:text-left"><span class="text-xl font-extrabold text-white">ProRN Inc.</span><p class="text-sm text-slate-300 mt-1">Clinical Workforce Solutions in Toronto, Ontario</p></div>
             <div class="flex space-x-6">
                 <a href="https://www.linkedin.com/in/jag416" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-blue-500 transition-colors"><span class="sr-only">LinkedIn</span><i class="fa-brands fa-linkedin text-2xl leading-none" aria-hidden="true"></i></a>
                 <a href="https://medium.com/@msjag416" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-blue-500 transition-colors"><span class="sr-only">Medium</span><i data-lucide="pen-line" class="w-6 h-6"></i></a>
@@ -1117,42 +1108,22 @@
 
     
     const mobileMenu=document.getElementById('mobile-menu'),mobileBtn=document.getElementById('mobile-menu-btn');
-    if(mobileBtn)mobileBtn.addEventListener('click',function(){mobileMenu.classList.toggle('hidden');});
+    function setMenu(open){mobileMenu.classList.toggle('hidden',!open);document.getElementById('site-nav').classList.toggle('menu-open',open);mobileBtn.setAttribute('aria-expanded',open?'true':'false');}
+    if(mobileBtn)mobileBtn.addEventListener('click',function(){setMenu(mobileMenu.classList.contains('hidden'));});
     const mobileLinks=mobileMenu?mobileMenu.querySelectorAll('a'):[];
-    mobileLinks.forEach(link=>{link.addEventListener('click',()=>{mobileMenu.classList.add('hidden');});});
+    mobileLinks.forEach(link=>{link.addEventListener('click',()=>{setMenu(false);});});
 
-    // ═══ SWASH-STYLE MOTION ═══
+    // ═══ PAGE MOTION ═══
     (function () {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 1. Hero word cycle: staffing → funding → nursing
-        const word = document.getElementById('k-word');
-        const words = ['staffing', 'funding', 'nursing'];
-        let w = 0;
-        if (word && !reduce) {
-            setInterval(function () {
-                word.classList.add('out');
-                setTimeout(function () {
-                    w = (w + 1) % words.length;
-                    word.textContent = words[w];
-                    word.classList.remove('out');
-                    word.classList.add('in');
-                    void word.offsetWidth;
-                    word.classList.remove('in');
-                }, 550);
-            }, 2400);
-        }
-
-        // 2. Scroll progress bar
-        const bar = document.getElementById('scroll-progress');
-        function onScroll() {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-        }
+        // 1. Nav: borderless over the hero, white with a rule once scrolled
+        const nav = document.getElementById('site-nav');
+        function onScroll() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 24); }
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // 3. Sections slide in as you scroll
+        // 2. Sections slide in as you scroll
         if ('IntersectionObserver' in window && !reduce) {
             const items = document.querySelectorAll('main section > div > *, body > section > div > *, body > section > section, body > section > div > section, #contact > div > *');
             const seen = new Set();
@@ -1163,63 +1134,13 @@
                 });
             }, { rootMargin: '0px 0px -6% 0px' });
             items.forEach(function (el) {
-                if (seen.has(el) || el.closest('#crisis') || el.id === 'ring-stage') return;
+                if (seen.has(el) || el.closest('#crisis')) return;
                 seen.add(el);
                 el.classList.add('reveal');
                 io.observe(el);
             });
         }
 
-        // 4. 3D ring: slow spin, drag to rotate, tap to jump
-        const stage = document.getElementById('ring-stage');
-        const ring = document.getElementById('ring');
-        if (stage && ring) {
-            let rot = 0, dragging = false, moved = 0, lastX = 0, hoverCard = false, keyFocus = false;
-            const cards = ring.querySelectorAll('.ring-card');
-            function draw() {
-                ring.style.setProperty('--rot', rot + 'deg');
-                // Hide cards facing away and fade the side cards for depth
-                cards.forEach(function (card, i) {
-                    const c = Math.cos((i * 60 + rot) * Math.PI / 180);
-                    const show = c > 0.05;
-                    card.style.pointerEvents = show ? 'auto' : 'none';
-                    card.style.opacity = show ? (0.25 + 0.75 * c).toFixed(3) : '0';
-                });
-            }
-            function tick() {
-                if (!dragging && !hoverCard && !keyFocus && !reduce) rot -= 0.12;
-                draw();
-                requestAnimationFrame(tick);
-            }
-            stage.addEventListener('pointerdown', function (e) {
-                dragging = true; moved = 0; lastX = e.clientX;
-                stage.classList.add('dragging');
-            });
-            window.addEventListener('pointermove', function (e) {
-                if (!dragging) return;
-                const dx = e.clientX - lastX;
-                lastX = e.clientX; moved += Math.abs(dx); rot += dx * 0.35;
-            });
-            window.addEventListener('pointerup', function () {
-                if (dragging) setTimeout(function () { moved = 0; }, 0);
-                dragging = false; stage.classList.remove('dragging');
-            });
-            // A drag should spin, not open a card
-            cards.forEach(function (card, i) {
-                card.addEventListener('click', function (e) { if (moved > 6) e.preventDefault(); });
-                card.addEventListener('dragstart', function (e) { e.preventDefault(); });
-                // Keyboard users: bring the focused card to the front
-                // (a mouse click is not keyboard focus, so it won't freeze the ring)
-                card.addEventListener('focus', function () {
-                    if (card.matches(':focus-visible')) { keyFocus = true; rot = -i * 60; }
-                });
-                card.addEventListener('blur', function () { keyFocus = false; });
-                // Pause only while the mouse is over a card, not the whole wide strip
-                card.addEventListener('mouseenter', function () { hoverCard = true; });
-                card.addEventListener('mouseleave', function () { hoverCard = false; });
-            });
-            requestAnimationFrame(tick);
-        }
     })();
 </script>
 </body>

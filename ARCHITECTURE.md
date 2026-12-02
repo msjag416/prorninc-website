@@ -29,21 +29,26 @@ file (`assets/css/site.css`) is built by hand and committed (see below).
   ("We have the staffing, funding, and nursing ideas.") is read instead.
 - The two wide tables sit in focusable, labeled regions so keyboard users can scroll them.
 
-## Look and feel (Swash-style redesign, Nov 2026)
+## Look and feel ("Policy report" redesign, Dec 2026)
+Replaced the dark + neon look on the home page only (`/media` and `/resume` still use dark + neon).
 All theme styling lives in the `<style>` block in the `<head>` of `index.html`.
-- **Theme layer:** recolors the existing Tailwind classes (white/slate/blue) into a dark
-  background with neon green (`--neon: #c8ff2e`). The page markup was left as is, so
-  content edits work the same as before. Colors are set once as variables in `:root`.
-- **Kinetic hero:** "We have the ___ ideas." The middle word cycles through
-  staffing, funding, nursing (script at the bottom of the page, element `#k-word`).
-- **Scroll progress bar:** thin neon line at the top (`#scroll-progress`).
-- **Scroll reveal:** sections fade up as they come into view. Only turns on when
-  JavaScript runs, so the page still reads fine without it.
-- **3D card ring:** in the Solutions section (`#ring-stage` / `.ring3d`). Six cards that
-  link to page sections. It spins slowly, can be dragged, pauses only while the mouse is over a card
-  (not the whole strip), and turns a card to the front only for keyboard focus (a mouse click won't freeze it). Note: don't name a class `ring`;
-  Tailwind already uses that name and draws a blue outline.
-- People who set "reduce motion" on their device get no spinning or animation.
+- **Theme layer:** recolors the existing Tailwind classes into a crisp white page (`--bg: #f7f8fa`),
+  ink-navy text (`--ink: #0e1a2b`) and one alarm-red accent (`--accent: #d7263d`). Colors are set once in `:root`.
+- **Dark panels:** any `bg-slate-900`, `bg-slate-800` or `bg-blue-900` box (and the footer) becomes ink navy.
+  It works by switching the color variables inside that box, so the text in it turns light by itself.
+- **Three text sizes below the hero:** `--text-heading` (all h2s and big numbers), `--text-body`, `--text-sm`.
+  h3/h4 use body size in the headline font and bold. Old Tailwind sizes (text-lg, text-2xl, text-xs...) are mapped
+  onto these three, and `uppercase` is turned off, so labels show in sentence case.
+- **Open report layout:** single-column articles (Forecast stories, proposal sections) have a thick top rule and no box.
+- **Nav** (`#site-nav`, `.site-nav`): see-through over the hero, white with a thin line once you scroll
+  (script adds `.scrolled`). Plain text links, red Contact button. Below 1024px it switches to the menu button.
+- **Hero** (`.hero`): headline "I Had the Solutions. They Had No Budget." plus one line and one button.
+  The ICU monitor line (`svg.ecg`) draws across once, then goes flat in red. "Reduce motion" shows it still.
+- **Key numbers band** (`.numbers`, right under the hero): $10.7B, 7,263, 700+ with sources.
+- **Solutions** (`#solutions`): the two proposals side by side (`.solutions-split`). The old spinning 3D card ring was removed.
+- **Scroll reveal:** sections fade up as they come into view (only when JavaScript runs).
+- Removed on purpose: small ALL CAPS labels above headings, colored pill menu links, the scroll progress bar,
+  the "We have the ___ ideas" moving word, and "01 / 02" numbering. Please don't add them back.
 
 ## Contact form
 Posts to Web3Forms (`api.web3forms.com/submit`) using the access key in the form.
