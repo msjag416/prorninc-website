@@ -30,7 +30,7 @@ file (`assets/css/site.css`) is built by hand and committed (see below).
 - The two wide tables sit in focusable, labeled regions so keyboard users can scroll them.
 
 ## Look and feel ("Policy report" redesign, Dec 2026)
-Replaced the dark + neon look on the home page only (`/media` and `/resume` still use dark + neon).
+Replaced the dark + neon look on all three pages (home Dec 2; `/media` and `/resume` matched the same day).
 All theme styling lives in the `<style>` block in the `<head>` of `index.html`.
 - **Theme layer:** recolors the existing Tailwind classes into a crisp white page (`--bg: #f7f8fa`),
   ink-navy text (`--ink: #0e1a2b`) and one alarm-red accent (`--accent: #d7263d`). Colors are set once in `:root`.
@@ -147,3 +147,15 @@ anywhere outside it, or on Escape (script near the top of the page's `<script>`)
   Person and FAQPage. Keep FAQ answers matching what the page says.
 - **Sitemap:** change the home page `<lastmod>` in `sitemap.xml` whenever the page changes.
 - `hero.jpg` in the root folder is an AI-made stock image that isn't used anywhere on the home page.
+
+## /media and /resume matched to the Policy report look (Dec 2, 2026)
+- **/media:** the block marked `POLICY REPORT LOOK (Dec 2026)` at the end of its `<style>` sets new values for the old
+  colour names (`--teal` now holds the red accent, `--navy` the light page background, `--white` the ink text) and
+  restyles the nav, Story Desk, cards, form and footer. The Bios section (`.section-dark`) and footer are ink navy.
+  Hidden on purpose: the small ALL CAPS labels above headings, the 01-05 beat numbers, the pulsing dot and the scroll bar.
+  The phone menu closes on scroll, a tap outside, a link tap or Escape, and its three lines turn into an X.
+- **/resume:** its `tailwind.config` colour names now hold the light theme (`corporateNavy` = ink `#0e1a2b`,
+  `accentTeal` = red `#d7263d`), and the `POLICY REPORT LOOK` block in its `<style>` recolours the Tailwind classes.
+  The hero is light with one red button; badges and tags show as plain text; Contact and the footer are ink navy.
+  Phone menu works like the other pages (`#menu-btn`, icon switches to an X).
+- "27 years" now reads "27+ years" on both pages and in the media sheet. The media sheet PDF was rebuilt (still one page).

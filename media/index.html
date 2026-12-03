@@ -12,7 +12,7 @@
 
     <!-- Favicon: drawn inline, no image file needed -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a0b0d'/><path d='M32 12v40M12 32h12l4-8 8 16 4-8h12' fill='none' stroke='%23c8ff2e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-    <meta name="theme-color" content="#0a0b0d">
+    <meta name="theme-color" content="#f7f8fa">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="profile">
@@ -906,6 +906,109 @@
             .hero-cta-ghost { margin-top: 0; }
         }
         @media (prefers-reduced-motion: reduce) { .desk-pack.is-swapping { animation: none; } .beat:hover { transform: none; } }
+
+        /* ═══ POLICY REPORT LOOK (Dec 2026): matches prorninc.com. Crisp white, ink navy, one red accent. ═══ */
+        :root {
+            --navy: #f7f8fa; --navy-light: #eef1f5; --navy-mid: #ffffff; --card: #ffffff;
+            --teal: #d7263d; --teal-dark: #b51d31; --teal-light: #c21f35; --teal-glow: rgba(215,38,61,.08);
+            --white: #0e1a2b; --off-white: #ffffff; --light-gray: #eef1f5; --mid-gray: #5b6878;
+            --text-dark: #0e1a2b; --text-body: #26364b; --text-light: #4f5d70; --border: #d9dee5; --border-hover: #c3cad4;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html { background: var(--navy); color-scheme: light; }
+        body { font-size: 1.0625rem; }
+        ::selection { background: #0e1a2b; color: #fff; }
+        :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+        #scroll-progress, .pulse, .pack-dot, .beat-num, .section-label, .hero-label, .hero-photo-caption { display: none !important; }
+        /* Nav */
+        nav { height: 80px; background: rgba(247,248,250,.96); border-bottom: 1px solid var(--border); }
+        .nav-back { font-size: 1.6rem; letter-spacing: -0.03em; color: var(--text-dark); }
+        .nav-back svg { color: var(--teal); }
+        .nav-divider { background: var(--border); }
+        .nav-title { color: var(--text-light); font-weight: 500; font-size: .9rem; }
+        .nav-links a { color: var(--text-body); text-transform: none; letter-spacing: 0; font-size: .9375rem; transition: color 160ms var(--ease); }
+        .nav-links a::after { display: none; }
+        .nav-links a:hover { color: var(--teal-light); }
+        .nav-links li:last-child a { background: var(--teal); color: #fff; font-weight: 600; border-radius: 6px; padding: .6rem 1.25rem; }
+        .nav-links li:last-child a:hover { background: var(--teal-dark); color: #fff; box-shadow: none; }
+        .nav-toggle span { background: var(--text-dark); height: 2px; width: 22px; }
+        .nav-toggle span { transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        /* Hero */
+        .deadline-banner { margin-top: 80px; background: #0e1a2b; color: #fff; border-bottom: 0; font-weight: 500; }
+        .hero { background: var(--navy); }
+        .hero::after { background: var(--border); }
+        .hero h1 { color: var(--text-dark); }
+        .hero h1 .h1-sub { color: var(--text-body); }
+        .hero-subtitle { color: var(--text-body); font-size: 1.125rem; }
+        .hero-photo-wrapper::before { border-color: var(--border); opacity: 1; border-radius: 10px; }
+        .hero-photo { border-radius: 6px; }
+        .hero-cta, .submit-btn { background: var(--teal); color: #fff; border-radius: 6px; box-shadow: none; font-weight: 600; transition: background-color 180ms var(--ease), transform 180ms var(--ease); }
+        .hero-cta:hover, .submit-btn:hover { background: var(--teal-dark); box-shadow: none; }
+        .hero-cta-ghost { background: transparent; color: var(--text-dark); border: 1px solid var(--border-hover); }
+        .hero-cta-ghost:hover { background: transparent; color: var(--teal-light); border-color: var(--teal); }
+        .desk { border-radius: 6px; border-top: 2px solid #0e1a2b; }
+        .desk::before { display: none; }
+        .desk-kicker { text-transform: none; letter-spacing: 0; font-size: .9375rem; color: var(--text-light); font-weight: 600; }
+        .beat { background: #fff; border-radius: 6px; color: var(--text-body); }
+        .beat:hover { border-color: var(--border-hover); transform: none; }
+        .beat.is-active { background: #fbeaec; border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+        .beat-sub { font-size: .875rem; }
+        .pack-label { text-transform: none; letter-spacing: 0; font-size: .9375rem; color: var(--text-light); }
+        .pack-copy.copied { background: var(--teal-dark); }
+        /* Fast facts */
+        .fast-facts { background: #fff; border-bottom: 1px solid var(--border); }
+        .ff-grid > div { border-left-color: #0e1a2b; }
+        .ff-grid dt { text-transform: none; letter-spacing: 0; font-size: .875rem; font-weight: 600; }
+        /* Sections and cards */
+        .section-alt { background: #fff; }
+        .section h2, .contact-section h2, .contact-inner h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.04; letter-spacing: -0.03em; color: var(--text-dark); }
+        .section-intro, .contact-intro { font-size: 1.125rem; color: var(--text-body); }
+        .expertise-card, .credential-card, .work-card, .faq-item, .form-card, .contact-direct, .soundbite { border-radius: 6px; box-shadow: none; }
+        .expertise-card:hover, .work-card:hover, .faq-item:hover { border-color: var(--border-hover); box-shadow: none; transform: none; }
+        .expertise-card::before { background: var(--teal); }
+        .expertise-card p, .work-card p, .faq-item p, .credential-text p { font-size: 1rem; color: var(--text-body); }
+        .expertise-card h3, .work-card h3, .faq-item h3 { font-size: 1.125rem; }
+        .expertise-card a, .faq-item a, .work-link { color: var(--teal-light); }
+        .credential-icon { background: transparent; width: auto; height: auto; }
+        .credential-icon svg { stroke: #0e1a2b; width: 22px; height: 22px; }
+        .credential-text h4 { text-transform: none; letter-spacing: 0; font-size: .9375rem; }
+        .work-type, .sb-topic { text-transform: none; letter-spacing: 0; font-size: .9375rem; font-weight: 600; color: var(--text-light); }
+        .soundbite { border-left-color: var(--teal); }
+        .soundbite blockquote { color: var(--text-dark); }
+        .sb-src a:hover { color: var(--teal-light); }
+        .press-btn { color: var(--text-body); border: 1px solid var(--border-hover); border-radius: 6px; text-transform: none; letter-spacing: 0; font-size: .9375rem; background: transparent; }
+        .press-btn:hover { background: var(--light-gray); border-color: var(--text-light); color: var(--text-dark); }
+        .press-btn.copied { border-color: var(--teal); color: var(--teal-light); }
+        /* Ink panel for the bios, like the dark panels on the home page */
+        .section-dark { --text-dark: #ffffff; --text-body: #d6dce5; --text-light: #aeb8c6; --border: rgba(255,255,255,.18); --border-hover: rgba(255,255,255,.35); --teal-light: #ff9aa5; --light-gray: rgba(255,255,255,.08);
+            background: #0e1a2b; border: 0; }
+        .section-dark h2 { color: #fff; }
+        .bio-card { border-radius: 6px; }
+        .media-bio-text { color: var(--text-body); }
+        /* Contact */
+        .contact-section { background: var(--navy); }
+        .contact-direct { border-left-color: var(--teal); }
+        .contact-direct svg { stroke: var(--teal); }
+        .contact-direct a { color: var(--teal-light); }
+        .form-group label { text-transform: none; letter-spacing: 0; font-size: .9375rem; color: var(--text-dark); }
+        .form-group input, .form-group select, .form-group textarea { background: #fff; border-color: var(--border-hover); border-radius: 6px; font-size: 1rem; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #0e1a2b; box-shadow: 0 0 0 3px rgba(14,26,43,.08); }
+        .form-note { font-size: .9375rem; }
+        .form-success { background: #fbeaec; color: var(--text-dark); border-color: var(--teal); }
+        /* Footer: ink, like the home page */
+        footer { background: #0e1a2b; border-top: 0; }
+        footer p { color: #aeb8c6; font-size: .9375rem; }
+        footer a { color: #d6dce5; }
+        footer a:hover { color: #ff9aa5; }
+        @media (max-width: 768px) {
+            .nav-links { top: 80px; background: var(--navy); border-bottom: 1px solid var(--border); }
+            .nav-links { align-items: stretch; text-align: left; gap: 0; padding: .25rem 1.5rem 1.25rem; }
+            .nav-links a { display: block; font-size: 1.0625rem; font-weight: 500; color: var(--text-dark); padding: .85rem 0; border-bottom: 1px solid var(--border); }
+            .nav-links li:last-child a { display: inline-block; margin-top: 1rem; border-bottom: 0; }
+        }
     </style>
 </head>
 <body>
@@ -953,7 +1056,7 @@
             <div class="hero-text">
                 <div class="hero-label">Media &amp; Press Kit</div>
                 <h1>JoAnne Andrea Gomez, <span class="hl">RN</span><span class="h1-sub">Toronto ICU Nurse &amp; Expert Source</span></h1>
-                <p class="hero-subtitle">27 years in Trauma-Neuro and Medical-Surgical ICUs. Published author. Founder of ProRN Inc. Pick the beat your story is about and your press pack is ready in one tap.</p>
+                <p class="hero-subtitle">27+ years in Trauma-Neuro and Medical-Surgical ICUs. Published author. Founder of ProRN Inc. Pick the beat your story is about and your press pack is ready in one tap.</p>
 
                 <!-- STORY DESK: tap a beat, get the quote, attribution and a ready-to-send request -->
                 <div class="desk" id="story-desk">
@@ -1180,7 +1283,7 @@
                 <a href="https://www.amazon.com/dp/B0F1L3KFLY" target="_blank" rel="noopener" class="work-card">
                     <div class="work-type">Book</div>
                     <h3>Burnout to Balance</h3>
-                    <p>Your 8-Step Guide to Thriving in a Messy Workplace. Written from 27 years of firsthand experience in high-stress healthcare settings.</p>
+                    <p>Your 8-Step Guide to Thriving in a Messy Workplace. Written from 27+ years of firsthand experience in high-stress healthcare settings.</p>
                     <div class="work-link">View on Amazon <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
                 </a>
                 <a href="https://www.amazon.com/dp/B0DTFMFZTT" target="_blank" rel="noopener" class="work-card">
@@ -1211,12 +1314,12 @@
                 <div class="bio-card">
                     <div class="bio-head"><h3>Short Bio <span>About 50 words, for quick attribution</span></h3>
                         <button class="press-btn" type="button" onclick="copyText('bioShort', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy</button></div>
-                    <p id="bioShort">JoAnne Andrea Gomez, RN, is a critical care nurse with more than 27 years of intensive care experience in Toronto teaching hospitals. She is the founder of ProRN Inc., author of Burnout to Balance, and a healthcare policy consultant specializing in public float pool frameworks, nursing retention models, and healthcare agency spending.</p>
+                    <p id="bioShort">JoAnne Andrea Gomez, RN, is a critical care nurse with 27+ years of experience in intensive care and post-op recovery in Toronto teaching hospitals. She is the founder of ProRN Inc., author of Burnout to Balance, and a healthcare policy consultant specializing in public float pool frameworks, nursing retention models, and healthcare agency spending.</p>
                 </div>
                 <div class="bio-card">
                     <div class="bio-head"><h3>Full Bio <span>About 135 words, for features and event programs</span></h3>
                         <button class="press-btn" type="button" onclick="copyText('bioText', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy</button></div>
-                    <p class="media-bio-text" id="bioText">JoAnne Andrea Gomez, RN, is a veteran intensive care nurse, healthcare policy consultant, and founder of ProRN Inc. With more than 27 years of high-acuity experience across Trauma-Neuro and Medical-Surgical ICUs in Toronto, she connects frontline clinical realities with health system economics. She has presented detailed policy frameworks for a Provincial Nursing Float Pool and a Virtual Nursing Program to Ontario health leadership. She holds a Bachelor of Arts in Psychology and English from the University of Nebraska, active nursing registration in Ontario (CNO) and Nova Scotia, and ICH GCP E6(R3) certification. JoAnne is the author of two books: Burnout to Balance: Your 8-Step Guide to Thriving in a Messy Workplace and Stronger Than You Think: A Guide for Teens Overcoming Anxiety and Childhood Trauma. She writes regularly on healthcare and workforce psychology at medium.com/@msjag416.</p>
+                    <p class="media-bio-text" id="bioText">JoAnne Andrea Gomez, RN, is a veteran intensive care nurse, healthcare policy consultant, and founder of ProRN Inc. With 27+ years of high-acuity experience across Trauma-Neuro and Medical-Surgical ICUs in Toronto, she connects frontline clinical realities with health system economics. She has presented detailed policy frameworks for a Provincial Nursing Float Pool and a Virtual Nursing Program to Ontario health leadership. She holds a Bachelor of Arts in Psychology and English from the University of Nebraska, active nursing registration in Ontario (CNO) and Nova Scotia, and ICH GCP E6(R3) certification. JoAnne is the author of two books: Burnout to Balance: Your 8-Step Guide to Thriving in a Messy Workplace and Stronger Than You Think: A Guide for Teens Overcoming Anxiety and Childhood Trauma. She writes regularly on healthcare and workforce psychology at medium.com/@msjag416.</p>
                 </div>
             </div>
             <div class="press-actions">
@@ -1363,6 +1466,8 @@
         navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
         document.addEventListener('click', (e) => { if (!navLinks.contains(e.target)) setMenu(false); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+        let menuY = 0; navToggle.addEventListener('click', () => { menuY = scrollY; });
+        addEventListener('scroll', () => { if (navLinks.classList.contains('open') && Math.abs(scrollY - menuY) > 10) setMenu(false); }, { passive: true });
 
         // Neon scroll progress bar (same as the main site)
         const bar = document.getElementById('scroll-progress');

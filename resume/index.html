@@ -81,12 +81,12 @@
             theme: {
                 extend: {
                     colors: {
-                        /* Dark + neon theme (Nov 2026). Old names kept so the markup didn't change. */
-                        corporateNavy: '#0a0b0d',
-                        corporateSlate: '#a9afa8',
-                        corporateLight: '#121417',
-                        corporateBlue: '#c8ff2e',
-                        accentTeal: '#c8ff2e',
+                        /* Policy report theme (Dec 2026). Old names kept so the markup didn't change. */
+                        corporateNavy: '#0e1a2b',
+                        corporateSlate: '#4f5d70',
+                        corporateLight: '#ffffff',
+                        corporateBlue: '#c21f35',
+                        accentTeal: '#d7263d',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -135,110 +135,100 @@
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(90deg, #c8ff2e, #c8ff2e);
+            background: #d7263d;
         }
 
-        /* ═══ MAIN-SITE LOOK: DARK + NEON (Nov 2026) ═══
-           Recolors the existing Tailwind classes, same method as the main page. */
+        /* ═══ POLICY REPORT LOOK (Dec 2026): matches prorninc.com ═══
+           Recolors the existing Tailwind classes. Crisp white, ink navy, one red accent. */
         :root {
-            --bg: #0a0b0d; --surface: #121417; --surface-2: #1a1d21; --line: #26292e;
-            --ink: #f2f4f1; --ink-2: #d4d8d3; --muted: #a9afa8; --dim: #80867f;
-            --neon: #c8ff2e; --neon-soft: rgba(200,255,46,.12); --neon-line: rgba(200,255,46,.35);
-            --red: #ff6b5e;
+            --bg: #f7f8fa; --paper: #ffffff; --line: #d9dee5; --line-2: #c3cad4;
+            --ink: #0e1a2b; --ink-2: #26364b; --muted: #4f5d70;
+            --accent: #d7263d; --accent-dark: #b51d31; --accent-text: #c21f35;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
-        html { background: var(--bg); color-scheme: dark; overflow-x: clip; }
+        html { background: var(--bg); color-scheme: light; overflow-x: clip; }
         body.antialiased { background: var(--bg); color: var(--ink-2); overflow-x: clip; }
-        ::selection { background: var(--neon); color: var(--bg); }
-        h1, h2, h3, h4, .font-heading { font-family: 'Stack Sans Headline', 'Inter', sans-serif; letter-spacing: -0.025em; }
-        body section h2.text-3xl { font-size: clamp(2.1rem, 5.2vw, 4rem); line-height: 1.02; font-weight: 700; }
+        ::selection { background: var(--ink); color: #fff; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Stack Sans Headline', 'Inter', sans-serif; letter-spacing: -0.02em; }
+        body section h2.text-3xl { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em; }
+        #scroll-progress, #hero-cta-2, .resume-hero > .absolute, .resume-hero .inline-flex.rounded-full { display: none !important; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .uppercase { text-transform: none !important; letter-spacing: 0 !important; }
+        .transition-colors, .transition-shadow, .transition, .btn-hover { transition-property: color, background-color, border-color, transform; transition-duration: 200ms; transition-timing-function: var(--ease); }
+        .btn-hover:hover { box-shadow: none; }
 
         /* Surfaces */
         body .bg-white, body .bg-slate-50 { background-color: var(--bg); }
-        body section .bg-white, body section .bg-slate-50, body .bg-slate-100 { background-color: var(--surface); }
-        body .bg-corporateLight { background-color: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        body section .bg-white, body section .bg-slate-50, body .bg-slate-100 { background-color: var(--paper); }
+        body .bg-corporateLight { background-color: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
         body .from-slate-50 { background-image: none; background-color: var(--bg); }
-        body .bg-slate-900 { background-color: var(--bg); border-top: 1px solid var(--line); }
-        body nav.bg-white\/95 { background-color: rgba(10,11,13,.82); backdrop-filter: blur(12px); }
-        body #mobile-menu { background-color: var(--surface); border-color: var(--line); }
-        body .bg-teal-50, body .bg-blue-50, body .bg-green-100 { background-color: var(--neon-soft); }
-        body .bg-red-100 { background-color: rgba(255,107,94,.12); }
-        body .bg-accentTeal\/20 { background-color: var(--neon-soft); border: 1px solid var(--neon-line); }
-        /* Book card tops: dark with neon icon; Medium card neon with dark icon */
-        body #publications .bg-corporateNavy { background-color: #10170a; border-bottom: 1px solid var(--neon-line); }
-        body #publications .bg-corporateNavy i { color: var(--neon); }
-        body #publications .bg-accentTeal i { color: var(--bg); }
+        body .shadow-sm, body .shadow-2xl, body .shadow, body .hover\:shadow-md:hover { box-shadow: none; }
+        body section .rounded-sm.shadow-sm, body section .rounded-lg.shadow-sm, body section .rounded-sm { border-radius: 6px; }
+        body section .bg-slate-50.rounded-sm { border: 1px solid var(--line); }
+        body section .hover\:shadow-md:hover { border-color: var(--line-2); }
+        body #why-me .bg-white { border-left: 3px solid var(--ink); }
 
         /* Text */
         body .text-slate-900, body .text-slate-800 { color: var(--ink); }
-        body .text-slate-700, body .text-gray-700 { color: var(--ink-2); }
-        body .text-gray-600, body .text-gray-300 { color: var(--muted); }
-        body .text-gray-500, body .text-slate-500, body .text-gray-400 { color: var(--dim); }
-        body .text-teal-800, body .text-teal-700, body .text-teal-200, body .text-green-600 { color: var(--neon); }
-        body .text-blue-100 { color: var(--ink-2); }
-        body .text-red-700 { color: var(--red); }
-        body .prose { color: var(--muted); }
-
-        /* Borders */
-        body .border-slate-100, body .border-slate-200, body .border-gray-100, body .border-gray-200, body #contact .border-t { border-color: var(--line); }
-        body .border-teal-200 { border-color: var(--neon-line); }
-        body .border-red-400 { border-color: rgba(255,107,94,.4); }
-        body .shadow-sm, body .shadow-2xl, body .shadow { box-shadow: none; }
-
-        /* Cards: rounded, glow on hover like the main site */
-        body section .rounded-sm.shadow-sm, body section .rounded-lg.shadow-sm { border-radius: 16px; border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s, transform .25s; }
-        body section .border-t-4.border-accentTeal { border-top: 3px solid var(--neon); }
-        body section .hover\:shadow-md:hover { border-color: var(--neon); box-shadow: 0 0 40px rgba(200,255,46,.12); }
-        body #why-me .bg-white { border-left: 3px solid var(--neon); }
+        body .text-teal-800, body .text-teal-700, body .text-teal-200, body .text-green-600 { color: var(--ink); }
+        body .text-corporateBlue { color: var(--accent-text); }
 
         /* Nav */
-        body nav .hover\:text-corporateNavy:hover, body #mobile-menu .hover\:text-corporateNavy:hover { color: var(--neon); }
-        body #mobile-menu .hover\:bg-gray-50:hover { background-color: var(--surface-2); }
-        body #mobile-menu .hover\:border-corporateNavy:hover { border-color: var(--neon); }
-        body #mobile-menu a.text-corporateNavy { color: var(--neon); }
-        body nav .text-corporateNavy { color: var(--ink); }
-        body nav .hover\:bg-gray-100:hover { background-color: var(--surface-2); }
-        body .nav-home { color: var(--ink); }
-        body .nav-home:hover { color: var(--neon); }
+        body nav.bg-white\/95 { background-color: rgba(247,248,250,.96); box-shadow: none; border-color: var(--line); }
+        body .nav-home { color: var(--ink); font-size: 1.5rem; }
+        body .nav-home .text-accentTeal { color: var(--muted); font-size: 1rem; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 0; }
+        body nav a.text-gray-600 { color: var(--ink-2); font-size: .9375rem; }
+        body nav .hover\:text-corporateNavy:hover, body #mobile-menu .hover\:text-corporateNavy:hover { color: var(--accent-text); }
+        body #mobile-menu { background: var(--bg); border-color: var(--line); }
+        body #mobile-menu a { border-left: 0; padding: .85rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink); }
+        body #mobile-menu a.text-corporateNavy { color: var(--accent-text); }
+        body #menu-btn { color: var(--ink); }
 
-        /* Buttons: neon fill, dark text */
-        body a.bg-corporateNavy, body button.bg-corporateNavy, body #hero-cta { background-color: var(--neon); color: var(--bg); border-color: transparent; border-radius: 10px; font-weight: 700; }
-        body a.bg-corporateNavy:hover, body button.bg-corporateNavy:hover, body #hero-cta:hover { background-color: #d9ff6b; box-shadow: 0 0 0 6px rgba(200,255,46,.15); }
-        body #hero-cta-2 { border-radius: 10px; border: 1px solid #3a3f45; font-weight: 700; }
-        body #hero-cta-2:hover { border-color: var(--neon); color: var(--neon); background: transparent; }
-        body .text-corporateBlue:hover { color: #e4ff9a; }
-        body #contact .hover\:text-corporateNavy:hover { color: var(--neon); }
+        /* Buttons: one red style */
+        body a.bg-corporateNavy, body button.bg-corporateNavy, body #hero-cta { background-color: var(--accent); color: #fff; border-color: transparent; border-radius: 6px; font-weight: 600; }
+        body a.bg-corporateNavy:hover, body button.bg-corporateNavy:hover, body #hero-cta:hover { background-color: var(--accent-dark); transform: none; }
 
-        /* Form */
-        body #contact .bg-white { background-color: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
-        body input, body textarea { background-color: var(--surface-2); color: var(--ink); border-color: var(--line); border-radius: 8px; }
-        body input::placeholder, body textarea::placeholder { color: var(--dim); }
-        body input:focus, body textarea:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(200,255,46,.2); }
+        /* Hero: light, like the home page */
+        body .resume-hero { background: var(--bg); }
+        body .resume-hero h1 { color: var(--ink); font-size: clamp(2.75rem, 7vw, 6rem); line-height: .96; letter-spacing: -0.04em; }
+        body .resume-hero .text-blue-100, body .resume-hero .text-gray-300 { color: var(--ink-2); font-weight: 400; }
+        body .resume-hero .text-gray-300 { color: var(--muted); }
+        body .resume-hero img { border-radius: 6px; border: 1px solid var(--line); box-shadow: none; }
+        .kinetic { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--muted); font-size: clamp(1.6rem, 4.2vw, 3rem); margin: 0 auto 2rem; }
+        .kinetic .k-word { display: inline-block; white-space: nowrap; color: var(--accent); position: relative; height: 1.05em; overflow: hidden; vertical-align: bottom; }
+        .kinetic .k-word b { display: inline-block; font-weight: 700; transition: transform .5s var(--ease), opacity .5s var(--ease); }
+        .kinetic .k-word b.out { transform: translateY(-105%); opacity: 0; }
+        .kinetic .k-word b.in { transform: translateY(105%); opacity: 0; transition: none; }
 
-        /* Hero: neon glow, big name, kinetic word */
-        body .resume-hero { background: radial-gradient(60% 70% at 85% 10%, rgba(200,255,46,.16), transparent 60%), radial-gradient(50% 60% at 0% 100%, rgba(200,255,46,.07), transparent 60%), var(--bg); }
-        body .resume-hero > .absolute { display: none; }
-        body .resume-hero h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .95; letter-spacing: -0.045em; }
-        body .resume-hero img { border-radius: 22px; border: 1px solid var(--neon-line); box-shadow: 0 0 60px rgba(200,255,46,.12); }
-        .kinetic { font-family: 'Stack Sans Headline', 'Inter', sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--muted); font-size: clamp(1.6rem, 4.6vw, 3.2rem); margin: 0 auto 2rem; }
-        .kinetic .k-word { display: inline-block; white-space: nowrap; color: var(--neon); position: relative; height: 1.05em; overflow: hidden; vertical-align: bottom; }
-        .kinetic .k-word b { display: inline-block; font-weight: 700; transition: transform .55s cubic-bezier(.7,0,.2,1), opacity .55s, filter .55s; }
-        .kinetic .k-word b.out { transform: translateY(-105%) skewY(-6deg); opacity: 0; filter: blur(6px); }
-        .kinetic .k-word b.in { transform: translateY(105%) skewY(6deg); opacity: 0; filter: blur(6px); transition: none; }
-        .kinetic .k-word::after { content: ""; display: inline-block; width: .08em; height: .75em; margin-left: .06em; background: var(--neon); vertical-align: -0.02em; animation: caret 1s steps(1) infinite; }
-        @keyframes caret { 50% { opacity: 0; } }
+        /* Plain text instead of badges and tags */
+        body #about .flex-wrap > span, body #experience .flex-wrap > span { background: transparent; border: 0; border-radius: 0; padding: 0; color: var(--muted); font-weight: 600; }
+        body #about .flex-wrap { gap: .5rem 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+        body #about .flex-wrap > span i { color: var(--ink); }
+        body #experience .flex-wrap { gap: .25rem 1.25rem; }
+        body section span.rounded-full.border { border-radius: 6px; border-color: var(--line); background: var(--paper); }
+        /* Icons without tinted tiles */
+        body #competencies .bg-teal-50, body #competencies .bg-blue-50 { background: transparent; padding: 0; }
+        body #competencies .text-accentTeal, body section .text-accentTeal { color: var(--accent); }
+        body .border-l-4.border-accentTeal { border-color: var(--accent); }
 
-        /* Timeline dots glow */
-        body #experience .rounded-full.bg-accentTeal { box-shadow: 0 0 12px var(--neon); }
-        body #experience .rounded-full.bg-corporateNavy { background-color: var(--bg); border: 2px solid var(--neon); }
+        /* Timeline */
         body #experience .border-l-2 { border-color: var(--line); }
+        body #experience .rounded-full.bg-corporateSlate { background-color: var(--muted); }
+        body #publications .bg-accentTeal { background-color: var(--ink); }
 
-        /* Scroll progress bar */
-        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--neon); z-index: 60; box-shadow: 0 0 12px var(--neon); }
-        .focus-ring:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+        /* Contact: ink panel, like the home page's dark panels */
+        body #contact .text-blue-100 { color: #d6dce5; }
+        body #contact .bg-white { background: var(--paper); border-radius: 6px; }
+        body input, body textarea { background-color: #fff; color: var(--ink); border-color: var(--line-2); border-radius: 6px; box-shadow: none; }
+        body input:focus, body textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(14,26,43,.08); }
+        body #contact .hover\:text-corporateNavy:hover { color: var(--accent-text); }
+
+        /* Footer */
+        body footer.bg-slate-900 { background: var(--ink); }
+        body footer .text-slate-500 { color: #aeb8c6; }
 
         @media (prefers-reduced-motion: reduce) {
             .fade-in { opacity: 1; transform: none; transition: none; }
-            .kinetic .k-word::after { animation: none; }
             .kinetic .k-word b { transition: none; }
         }
     </style>
@@ -262,9 +252,9 @@
                     <a href="#contact" class="bg-corporateNavy text-white px-5 py-2 rounded-sm text-sm font-bold hover:bg-slate-800 transition-colors">Get in Touch</a>
                 </div>
                 <div class="-mr-2 flex items-center md:hidden">
-                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
+                    <button type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
                         <span class="sr-only">Open main menu</span>
-                        <i class="fa-solid fa-bars text-xl"></i>
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
                     </button>
                 </div>
             </div>
@@ -300,10 +290,10 @@
             <h1 class="text-4xl tracking-tight font-heading font-bold text-white sm:text-5xl md:text-6xl mb-6">
                 JoAnne Andrea Gomez, RN
             </h1>
-            <p class="kinetic" aria-hidden="true">27 ICU years, now in <span class="k-word" id="k-word"><b>medical writing</b></span></p>
-            <p class="sr-only">27 ICU years, now in medical writing, AI training, and clinical research.</p>
+            <p class="kinetic" aria-hidden="true">27+ ICU years, now in <span class="k-word" id="k-word"><b>medical writing</b></span></p>
+            <p class="sr-only">27+ ICU years, now in medical writing, AI training, and clinical research.</p>
             <p class="mt-4 max-w-3xl mx-auto text-xl text-blue-100 font-light tracking-wide">
-                Registered Nurse with 27 years of critical care experience and ICH GCP E6(R3) certification (TransCelerate recognized). Trained in HIPAA, PHIPA, and GDPR data privacy requirements. Seeking medical writing and healthcare AI training roles where clinical expertise in neurological assessment, safety monitoring, adverse event documentation, and patient communication directly improves the quality of clinical trial documentation, regulatory submissions, and AI model performance.
+                Registered Nurse with 27+ years of critical care experience and ICH GCP E6(R3) certification (TransCelerate recognized). Trained in HIPAA, PHIPA, and GDPR data privacy requirements. Seeking medical writing and healthcare AI training roles where clinical expertise in neurological assessment, safety monitoring, adverse event documentation, and patient communication directly improves the quality of clinical trial documentation, regulatory submissions, and AI model performance.
             </p>
             <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-300">
                 Medical Writing &bull; Clinical Trial Documentation &bull; Safety Reporting &bull; Medical AI Annotation &bull; Clinical Data Validation &bull; RLHF Domain Expert
@@ -319,7 +309,7 @@
             
             <!-- Hero Image -->
             <div class="flex justify-center">
-                <img src="hero.jpg" alt="JoAnne Andrea Gomez, RN - Medical Writer and Healthcare AI Training Specialist" class="rounded-full shadow-2xl border-4 border-white/20 w-64 md:w-80 aspect-square object-cover" onerror="this.src='https://placehold.co/400x400/0a0b0d/c8ff2e?text=JAG'">
+                <img src="hero.jpg" alt="JoAnne Andrea Gomez, RN - Medical Writer and Healthcare AI Training Specialist" class="rounded-full shadow-2xl border-4 border-white/20 w-64 md:w-80 aspect-square object-cover" >
             </div>
         </div>
     </section>
@@ -386,7 +376,7 @@
                 <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-8 md:p-10">
                     <div class="space-y-6 text-gray-600 text-lg leading-relaxed">
                         <p>
-                            Medical writing for clinical trials requires someone who understands safety reporting, adverse event causality, data integrity, and the regulatory framework that governs how trials are conducted and documented. My ICH GCP E6(R3) certification gives me that regulatory foundation. My HIPAA, PHIPA, and GDPR training means I understand data privacy requirements across US, Canadian, and European jurisdictions. My 27 years of ICU experience give me the clinical judgment to write SAE narratives, evaluate protocol feasibility, and produce documentation that holds up under regulatory inspection.
+                            Medical writing for clinical trials requires someone who understands safety reporting, adverse event causality, data integrity, and the regulatory framework that governs how trials are conducted and documented. My ICH GCP E6(R3) certification gives me that regulatory foundation. My HIPAA, PHIPA, and GDPR training means I understand data privacy requirements across US, Canadian, and European jurisdictions. My 27+ years of ICU experience give me the clinical judgment to write SAE narratives, evaluate protocol feasibility, and produce documentation that holds up under regulatory inspection.
                         </p>
                         <p>
                             AI models trained on medical data need human reviewers who can catch what algorithms miss. A model might generate an answer that looks correct on paper but would raise a red flag for any experienced clinician. I know what a real clinical assessment looks like because I've done thousands of them. I've worked across Epic, Metavision, and Cerner EMR platforms, so I understand how clinical documentation is structured and where gaps tend to appear.
@@ -431,7 +421,7 @@
                         <h3 class="ml-4 text-xl font-bold text-slate-900">Safety Reporting & Adverse Event Documentation</h3>
                     </div>
                     <p class="text-gray-600">
-                        27 years of documenting adverse events, clinical deterioration, and patient safety incidents in high-acuity ICU settings. I understand SAE classification criteria, SUSAR reporting timelines, causality assessment methodology (temporal relationships, dechallenge/rechallenge, biological plausibility, confounders), and the narrative writing required for regulatory submissions. My clinical experience with neurological emergencies, hemodynamic instability, and multi-system failure gives me the judgment to write safety narratives that are clinically accurate and inspection-ready.
+                        27+ years of documenting adverse events, clinical deterioration, and patient safety incidents in high-acuity ICU settings. I understand SAE classification criteria, SUSAR reporting timelines, causality assessment methodology (temporal relationships, dechallenge/rechallenge, biological plausibility, confounders), and the narrative writing required for regulatory submissions. My clinical experience with neurological emergencies, hemodynamic instability, and multi-system failure gives me the judgment to write safety narratives that are clinically accurate and inspection-ready.
                     </p>
                 </div>
 
@@ -444,7 +434,7 @@
                         <h3 class="ml-4 text-xl font-bold text-slate-900">Medical AI Annotation & Clinical Validation</h3>
                     </div>
                     <p class="text-gray-600">
-                        I perform medical data annotation and data labeling with the precision that comes from 27 years of clinical documentation. Whether it's identifying diagnoses in clinical notes, tagging medication interactions, labeling symptom severity, or evaluating AI-generated clinical responses against real-world standards, my annotations are grounded in frontline experience. I can rank model outputs, identify hallucinations in medical reasoning, conduct quality assurance reviews, and provide the structured feedback that RLHF processes require. I work with attention to detail across annotation platforms and clinical workflows.
+                        I perform medical data annotation and data labeling with the precision that comes from 27+ years of clinical documentation. Whether it's identifying diagnoses in clinical notes, tagging medication interactions, labeling symptom severity, or evaluating AI-generated clinical responses against real-world standards, my annotations are grounded in frontline experience. I can rank model outputs, identify hallucinations in medical reasoning, conduct quality assurance reviews, and provide the structured feedback that RLHF processes require. I work with attention to detail across annotation platforms and clinical workflows.
                     </p>
                 </div>
 
@@ -658,12 +648,12 @@
                 <div class="fade-in bg-slate-50 p-6 rounded-sm shadow-sm">
                     <i class="fa-solid fa-certificate text-3xl text-accentTeal mb-4"></i>
                     <h4 class="font-bold text-slate-900">Certifications & Regulatory Training</h4>
-                    <p class="text-gray-600 mt-2 font-semibold">ICH GCP E6(R3) — CRPro</p>
+                    <p class="text-gray-600 mt-2 font-semibold">ICH GCP E6(R3), CRPro</p>
                     <p class="text-gray-500 text-sm">TransCelerate Recognized, 2026</p>
                     <p class="text-gray-500 text-sm mb-2">(Valid through 2029)</p>
-                    <p class="text-gray-600">HIPAA Compliance — HIPAA Training US, 2026</p>
-                    <p class="text-gray-600">PHIPA — Hospital-based Training, Ontario</p>
-                    <p class="text-gray-600">GDPR Awareness — Completed 2026</p>
+                    <p class="text-gray-600">HIPAA Compliance, HIPAA Training US, 2026</p>
+                    <p class="text-gray-600">PHIPA, Hospital-based Training, Ontario</p>
+                    <p class="text-gray-600">GDPR Awareness, Completed 2026</p>
                     <p class="text-gray-600 mt-3 font-semibold text-sm">Clinical Certifications</p>
                     <p class="text-gray-600">ACLS (Valid to 2027)</p>
                     <p class="text-gray-600">BLS (Valid to 2026)</p>
@@ -818,7 +808,7 @@
             document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
             // Scroll progress bar
-            const bar = document.getElementById('scroll-progress');
+            const bar = document.getElementById('scroll-progress') || document.createElement('div');
             const setBar = () => {
                 const h = document.documentElement.scrollHeight - window.innerHeight;
                 bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
@@ -847,9 +837,22 @@
 
             // Mobile Menu
             const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
+            const menuBtn = document.getElementById('menu-btn');
+            const menuIcon = document.getElementById('menu-icon');
+            let menuY = 0;
+            const setMenu = (open) => {
+                mobileMenu.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                menuIcon.className = 'fa-solid text-xl ' + (open ? 'fa-xmark' : 'fa-bars');
+                if (open) menuY = window.scrollY;
+            };
+            const isOpen = () => !mobileMenu.classList.contains('hidden');
+            menuBtn.addEventListener('click', () => setMenu(!isOpen()));
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+            // Close the phone menu on scroll, a tap outside it, or Escape
+            window.addEventListener('scroll', () => { if (isOpen() && Math.abs(window.scrollY - menuY) > 10) setMenu(false); }, { passive: true });
+            document.addEventListener('click', (e) => { if (isOpen() && !e.target.closest('nav')) setMenu(false); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setMenu(false); });
 
             // Scroll Fade-In Animation
             const observer = new IntersectionObserver((entries) => {
