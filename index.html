@@ -221,6 +221,8 @@
         .site-nav .nav-link:hover { color: var(--accent-text); }
         .site-nav .nav-cta { display: inline-flex; align-items: center; padding: .6rem 1.25rem; border-radius: 6px; font-size: var(--text-sm); font-weight: 600; color: #fff; background: var(--accent); transition: background-color 160ms var(--ease); }
         .site-nav .nav-cta:hover { background: var(--accent-dark); }
+        #mobile-menu-btn .icon-close, #mobile-menu-btn[aria-expanded="true"] .icon-open { display: none; }
+        #mobile-menu-btn[aria-expanded="true"] .icon-close { display: block; }
         #mobile-menu { background: var(--bg); border-top: 1px solid var(--line); }
         #mobile-menu a { display: block; padding: .85rem 1rem; font-size: var(--text-body); font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--line); }
 
@@ -351,7 +353,7 @@
                 </div>
                 <div class="flex items-center gap-4">
                     <a href="#contact" class="nav-cta">Contact</a>
-                    <button id="mobile-menu-btn" class="lg:hidden text-slate-900" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="w-7 h-7"></i></button>
+                    <button id="mobile-menu-btn" class="lg:hidden text-slate-900" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="w-7 h-7 icon-open"></i><i data-lucide="x" class="w-7 h-7 icon-close"></i></button>
                 </div>
             </div>
         </div>
@@ -1202,6 +1204,13 @@
     if(mobileBtn)mobileBtn.addEventListener('click',function(){setMenu(mobileMenu.classList.contains('hidden'));});
     const mobileLinks=mobileMenu?mobileMenu.querySelectorAll('a'):[];
     mobileLinks.forEach(link=>{link.addEventListener('click',()=>{setMenu(false);});});
+    // Close the phone menu when the page scrolls, on a tap outside it, or on Escape
+    function menuOpen(){return mobileMenu && !mobileMenu.classList.contains('hidden');}
+    let menuScrollY=0;
+    if(mobileBtn)mobileBtn.addEventListener('click',function(){menuScrollY=window.scrollY;});
+    window.addEventListener('scroll',function(){if(menuOpen()&&Math.abs(window.scrollY-menuScrollY)>10)setMenu(false);},{passive:true});
+    document.addEventListener('click',function(e){if(menuOpen()&&!e.target.closest('#site-nav'))setMenu(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuOpen()){setMenu(false);mobileBtn.focus();}});
 
     // ═══ PAGE MOTION ═══
     (function () {

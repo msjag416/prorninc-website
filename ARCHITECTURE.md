@@ -41,7 +41,7 @@ All theme styling lives in the `<style>` block in the `<head>` of `index.html`.
   onto these three, and `uppercase` is turned off, so labels show in sentence case.
 - **Open report layout:** single-column articles (Forecast stories, proposal sections) have a thick top rule and no box.
 - **Nav** (`#site-nav`, `.site-nav`): see-through over the hero, white with a thin line once you scroll
-  (script adds `.scrolled`). Plain text links, red Contact button. Below 1024px it switches to the menu button.
+  (script adds `.scrolled`). Plain text links, red Contact button. Below 1024px it switches to the menu button, which shows an X while the menu is open. The phone menu closes when a link is tapped, when the page scrolls, on a tap outside it, or on Escape.
 - **Hero** (`.hero`): headline "I Had the Solutions. They Had No Budget." plus one line and one button.
   The ICU monitor line (`svg.ecg`) draws across once, then goes flat in red. "Reduce motion" shows it still.
 - **Key numbers band** (`.numbers`, right under the hero): $10.7B, 7,263, 700+ with sources.
