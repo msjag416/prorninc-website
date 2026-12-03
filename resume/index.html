@@ -184,6 +184,12 @@
         body #mobile-menu a.text-corporateNavy { color: var(--accent-text); }
         body #menu-btn { color: var(--ink); }
 
+        body nav a { white-space: nowrap; }
+        @media (min-width: 768px) {
+            body nav .md\:space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+            body nav .md\:flex a.px-3 { padding-left: .5rem; padding-right: .5rem; }
+        }
+        @media (max-width: 1180px) { body .nav-home .text-accentTeal { display: none; } }
         /* Buttons: one red style */
         body a.bg-corporateNavy, body button.bg-corporateNavy, body #hero-cta { background-color: var(--accent); color: #fff; border-color: transparent; border-radius: 6px; font-weight: 600; }
         body a.bg-corporateNavy:hover, body button.bg-corporateNavy:hover, body #hero-cta:hover { background-color: var(--accent-dark); transform: none; }
