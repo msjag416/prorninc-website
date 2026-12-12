@@ -9,7 +9,8 @@ file (`assets/css/site.css`) is built by hand and committed (see below).
 - `index.html` — the main one-page site (story, forecast, budget, solutions, proposals, contact).
 - `media/index.html` — media page (prorninc.com/media).
 - `resume/index.html` — resume page (prorninc.com/resume).
-- `sitemap.xml` (lists /, /media/, /resume/; add a line when you add a page), `robots.txt` (points Google to the sitemap), `BingSiteAuth.xml` — search engine files.
+- `legal/index.html` — legal nurse consulting page for lawyers (prorninc.com/legal). See "Legal page" below.
+- `sitemap.xml` (lists /, /media/, /resume/, /legal/; add a line when you add a page), `robots.txt` (points Google to the sitemap), `BingSiteAuth.xml` — search engine files.
 
 ## Libraries (self-hosted on index.html since Nov 3, 2026; no outside requests)
 - `assets/css/site.css` — Tailwind CSS 3.4.17, compiled and minified. It only contains the
@@ -159,3 +160,26 @@ anywhere outside it, or on Escape (script near the top of the page's `<script>`)
   The hero is light with one red button; badges and tags show as plain text; Contact and the footer are ink navy.
   Phone menu works like the other pages (`#menu-btn`, icon switches to an X).
 - "27 years" now reads "27+ years" on both pages and in the media sheet. The media sheet PDF was rebuilt (still one page).
+
+## Legal page (Dec 12, 2026)
+`legal/index.html` is JoAnne's legal nurse consulting page, written for personal injury, medical malpractice
+and defence lawyers in Ontario (not insurers).
+- **Look:** same Policy report colours, fonts and ICU monitor line as the home page, but the page has its own
+  hand-written CSS in its `<style>` (no Tailwind classes), so you never need to rebuild `site.css` for it.
+  It links `../assets/css/site.css` only for the self-hosted fonts and the base reset.
+- **Sections, top to bottom:** hero, key facts band, Services (`#services`), Case types (`#cases`),
+  Who I Work With (`#lawyers`), How a Standard of Care Review Works (`#process`), Why an ICU Nurse (`#about`, ink navy), Contact (`#contact`).
+- **No training claims:** the page doesn't claim a legal nurse consultant course, certification, LNCAC membership,
+  expert witness work or past legal cases. Add these only once they're true. Rates aren't listed (hourly, quoted per file).
+  Focus (her choice, Dec 12): ICU/critical care, trauma, medical-surgical and cosmetic surgery cases (she chose to leave out ER). The page leads with the
+  standard of care opinion (the scarce part); record review and timelines are presented as the first step of it. The conflict-check line covers files involving
+  the clinic and surgeons she works for.
+- **Contact form:** same Web3Forms access key as the home page; subject "ProRN Inc. Legal Nurse Consulting Inquiry".
+  Fields: name, law firm, email, phone (optional), type of case, message (1,000 characters). A note asks lawyers
+  not to send patient names or health information through the form.
+- **Link preview image:** `legal/og-legal.jpg` (1200 x 630).
+- **Search data:** WebPage + ProfessionalService JSON-LD. Update `dateModified` and the sitemap `<lastmod>` when the page changes.
+- **Links to it from the home page:** "Legal" in the desktop menu, "Legal consulting" in the phone menu, a footer text link,
+  a link in the About paragraph, and a "Legal Nurse Consulting" choice in the home contact form. The home nav brand
+  now has `white-space: nowrap` so "ProRN Inc." stays on one line at 1024px with the extra link.
+- Text is in JoAnne's voice and follows her banned-word list. Keep it that way when editing.
