@@ -164,7 +164,7 @@ anywhere outside it, or on Escape (script near the top of the page's `<script>`)
 ## Legal page (Dec 12, 2026)
 `legal/index.html` is JoAnne's legal nurse consulting page, written for personal injury, medical malpractice
 and defence lawyers in Ontario (not insurers).
-- **Look:** same Policy report colours, fonts and ICU monitor line as the home page, but the page has its own
+- **Look:** same Policy report colours and fonts as the home page (the ICU monitor line that goes flat was removed on purpose, Dec 12: wrong message for a medico-legal page), but the page has its own
   hand-written CSS in its `<style>` (no Tailwind classes), so you never need to rebuild `site.css` for it.
   It links `../assets/css/site.css` only for the self-hosted fonts and the base reset.
 - **Sections, top to bottom:** hero, key facts band, Services (`#services`), Case types (`#cases`),
@@ -177,7 +177,8 @@ and defence lawyers in Ontario (not insurers).
 - **Contact form:** same Web3Forms access key as the home page; subject "ProRN Inc. Legal Nurse Consulting Inquiry".
   Fields: name, law firm, email, phone (optional), type of case, message (1,000 characters). A note asks lawyers
   not to send patient names or health information through the form.
-- **Link preview image:** `legal/og-legal.jpg` (1200 x 630).
+- **Link preview image:** `legal/og-legal.jpg` (1200 x 630), no monitor line.
+- **Experience wording:** always "27+ years of nursing experience, mainly in critical care, Trauma-Neuro ICU and post-anesthesia recovery" (matches her PDF profile). Case-types heading: "Critical Care, Trauma-Neuro ICU and Post-Anesthesia Recovery Cases".
 - **Headshot:** `legal/headshot.webp` with `legal/headshot.jpg` as fallback (640 x 640), in the Why an ICU Nurse section. Replace both if the photo changes.
 - **Edits after ChatGPT's review (Dec 12):** says she's *available* to review files (no past legal work implied), ward cases framed as ICU admissions/transfers, potassium example and the books line removed, records come through the firm's own secure transfer, record review described as part of the opinion (key events, not a full chronology).
 - **Search data:** WebPage + ProfessionalService JSON-LD. Update `dateModified` and the sitemap `<lastmod>` when the page changes.
