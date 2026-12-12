@@ -178,6 +178,8 @@ and defence lawyers in Ontario (not insurers).
   Fields: name, law firm, email, phone (optional), type of case, message (1,000 characters). A note asks lawyers
   not to send patient names or health information through the form.
 - **Link preview image:** `legal/og-legal.jpg` (1200 x 630).
+- **Headshot:** `legal/headshot.webp` with `legal/headshot.jpg` as fallback (640 x 640), in the Why an ICU Nurse section. Replace both if the photo changes.
+- **Edits after ChatGPT's review (Dec 12):** says she's *available* to review files (no past legal work implied), ward cases framed as ICU admissions/transfers, potassium example and the books line removed, records come through the firm's own secure transfer, record review described as part of the opinion (key events, not a full chronology).
 - **Search data:** WebPage + ProfessionalService JSON-LD. Update `dateModified` and the sitemap `<lastmod>` when the page changes.
 - **Links to it from the home page:** "Legal" in the desktop menu, "Legal consulting" in the phone menu, a footer text link,
   a link in the About paragraph, and a "Legal Nurse Consulting" choice in the home contact form. The home nav brand
