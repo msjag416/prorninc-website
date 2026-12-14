@@ -193,3 +193,4 @@ and defence lawyers in Ontario (not insurers).
 
 ## Resume page hidden from search (Dec 14, 2026)
 JoAnne asked that /resume not show up in Google or Bing. It was taken out of `sitemap.xml` and its robots meta tag changed to `noindex, follow`. Keep it out of the sitemap and keep the noindex tag.
+- **Legal page voice check (Dec 14):** full /joanne-voice check run (her Drive writing read first, Thurgood PASS). "about 30 years" became "30 years" everywhere, Med-Surg ICU time now "almost 7 years" (her own wording), two three-part sentences cut to two parts, and three lines Thurgood flagged were reworded. Her own hero sentence was left as is. dateModified and sitemap lastmod updated.
