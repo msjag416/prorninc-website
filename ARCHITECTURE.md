@@ -185,4 +185,5 @@ and defence lawyers in Ontario (not insurers).
 - **Links to it from the home page:** "Legal" in the desktop menu, "Legal consulting" in the phone menu, a footer text link,
   a link in the About paragraph, and a "Legal Nurse Consulting" choice in the home contact form. The home nav brand
   now has `white-space: nowrap` so "ProRN Inc." stays on one line at 1024px with the extra link.
+- **Facebook icon (Dec 13):** a round Facebook icon at the end of the legal page footer links to her Facebook page "Pro RN Inc. Medico-Legal Nursing Reviews". It uses the page's number link (facebook.com/profile.php?id=100069170952581) so it keeps working if the page's username changes. Its styling is `.f-fb` in the page's own style block.
 - Text is in JoAnne's voice and follows her banned-word list. Keep it that way when editing.
