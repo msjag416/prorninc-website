@@ -115,7 +115,7 @@ The hamburger (`#nav-toggle`) opens `#nav-links`. The menu closes when a link is
 anywhere outside it, or on Escape (script near the top of the page's `<script>`).
 
 ## Media page SEO notes (Nov 3, 2026)
-- Hero photo loads `hero.webp` with `hero.jpg` as the fallback and as the download/share image. Since Dec 14 it is the same white-background headshot as the legal page (copied from `legal/headshot.*`, 640 x 640). If you replace the headshot, replace both files.
+- Hero photo loads `hero.webp` with `hero.jpg` as the fallback and as the download/share image. Since Dec 14 it is the white-background headshot that matches the legal page, made from her high-res JAG_headshot2.png (1000 x 1000). If you replace the headshot, replace both files.
 - The hidden "Person" data uses job title "Registered Nurse" and lists Medium, LinkedIn, Instagram, the two books and prorninc.com under `sameAs`.
 - The H1 is the name plus a smaller second line, "Toronto ICU Nurse & Expert Source" (`.h1-sub`).
 - **More From JoAnne** (`#hear`, between Credentials and Published, Nov 3, 2026): three cards linking to the
@@ -187,3 +187,4 @@ and defence lawyers in Ontario (not insurers).
   now has `white-space: nowrap` so "ProRN Inc." stays on one line at 1024px with the extra link.
 - **Facebook icon removed (Dec 14):** the Facebook icon that was added to the legal page footer on Dec 13 was taken off at her request. The footer links are back to Nursing policy, Media, LinkedIn and Email.
 - Text is in JoAnne's voice and follows her banned-word list. Keep it that way when editing.
+- **Media page experience (Dec 14):** "27+ years" changed to "30 years" across the media page, its structured data and the media sheet, at her request. The media sheet PDF was rebuilt with the new headshot (still one page).
