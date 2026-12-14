@@ -115,7 +115,7 @@ The hamburger (`#nav-toggle`) opens `#nav-links`. The menu closes when a link is
 anywhere outside it, or on Escape (script near the top of the page's `<script>`).
 
 ## Media page SEO notes (Nov 3, 2026)
-- Hero photo loads `hero.webp` (about 70 KB) with `hero.jpg` as the fallback and as the download/share image. If you replace the headshot, replace both files.
+- Hero photo loads `hero.webp` with `hero.jpg` as the fallback and as the download/share image. Since Dec 14 it is the same white-background headshot as the legal page (copied from `legal/headshot.*`, 640 x 640). If you replace the headshot, replace both files.
 - The hidden "Person" data uses job title "Registered Nurse" and lists Medium, LinkedIn, Instagram, the two books and prorninc.com under `sameAs`.
 - The H1 is the name plus a smaller second line, "Toronto ICU Nurse & Expert Source" (`.h1-sub`).
 - **More From JoAnne** (`#hear`, between Credentials and Published, Nov 3, 2026): three cards linking to the
