@@ -10,7 +10,7 @@ file (`assets/css/site.css`) is built by hand and committed (see below).
 - `media/index.html` — media page (prorninc.com/media).
 - `resume/index.html` — resume page (prorninc.com/resume).
 - `legal/index.html` — legal nurse consulting page for lawyers (prorninc.com/legal). See "Legal page" below.
-- `sitemap.xml` (lists /, /media/, /resume/, /legal/; add a line when you add a page), `robots.txt` (points Google to the sitemap), `BingSiteAuth.xml` — search engine files.
+- `sitemap.xml` (lists /, /media/, /legal/; add a line when you add a page. /resume/ is left out on purpose and carries a noindex tag so it stays out of search results), `robots.txt` (points Google to the sitemap), `BingSiteAuth.xml` — search engine files.
 
 ## Libraries (self-hosted on index.html since Nov 3, 2026; no outside requests)
 - `assets/css/site.css` — Tailwind CSS 3.4.17, compiled and minified. It only contains the
@@ -189,3 +189,7 @@ and defence lawyers in Ontario (not insurers).
 - Text is in JoAnne's voice and follows her banned-word list. Keep it that way when editing.
 - **Media page experience (Dec 14):** "27+ years" changed to "30 years" across the media page, its structured data and the media sheet, at her request. The media sheet PDF was rebuilt with the new headshot (still one page).
 - **Voice pass (Dec 14):** media page and media sheet rewritten in her voice with /joanne-voice and checked by Thurgood: all five soundbite quotes (page, Story Desk and media sheet), the credentials and books intros, podcast blurb, contact text, bios and FAQ. Degree now reads "BA in Psychology, minor in English" everywhere (it wrongly said two degrees). Canadian spelling "licence". The Copy quote button no longer adds an em dash before the attribution. Media sheet PDF rebuilt (one page).
+
+
+## Resume page hidden from search (Dec 14, 2026)
+JoAnne asked that /resume not show up in Google or Bing. It was taken out of `sitemap.xml` and its robots meta tag changed to `noindex, follow`. Keep it out of the sitemap and keep the noindex tag.
