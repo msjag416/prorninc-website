@@ -180,6 +180,7 @@ and defence lawyers in Ontario (not insurers).
 - **Link preview image:** `legal/og-legal.jpg` (1200 x 630), no monitor line.
 - **Experience wording (updated Dec 12):** "Registered Nurse since 1996, with about 30 years of nursing experience" (RN first registered with CNO July 26, 1996; agency ward nursing from 1996). Matches her CV, PDF profile and outreach email. Case-types heading: "Critical Care, Trauma-Neuro ICU and Post-Anesthesia Recovery Cases".
 - **Headshot:** `legal/headshot.webp` with `legal/headshot.jpg` as fallback (640 x 640), in the Why an ICU Nurse section. Replace both if the photo changes.
+- **Legal headshot (Dec 15):** replaced with her black-blazer portrait on a white background (square crop, 640 x 640, jpg + webp). Alt text updated to match.
 - **Edits after ChatGPT's review (Dec 12):** says she's *available* to review files (no past legal work implied), ward cases framed as ICU admissions/transfers, potassium example and the books line removed, records come through the firm's own secure transfer, record review described as part of the opinion (key events, not a full chronology).
 - **Search data:** WebPage + ProfessionalService JSON-LD. Update `dateModified` and the sitemap `<lastmod>` when the page changes.
 - **Links to it from the home page:** "Legal" in the desktop menu, "Legal consulting" in the phone menu, a footer text link,
